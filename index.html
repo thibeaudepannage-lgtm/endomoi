@@ -14,7 +14,7 @@
   --bg:#FAF7FB; --surface:#FFFFFF; --surface-2:#F3EDF7; --fg:#2D2440; --muted:#6C6383; --line:#E7DEEF;
   --lav:#C9B8EA; --lav-soft:#EEE7F8; --rose:#EBC3CD; --rose-soft:#F9E8EC; --violet:#6B4FA8; --violet-strong:#533B8D; --on-violet:#FFFFFF;
   --i1:#B6A1E3; --i2:#D9829E; --i3:#8A3366; --ok:#2F7D5E; --warn:#A8671A; --danger:#B03E4C;
-  --body:#EFE6F4; --body-line:#D6C8E3; --zone:#6B4FA8;
+  --ovu:#CDEBE5; --ovu-strong:#2F8C7C; --body:#EFE6F4; --body-line:#D6C8E3; --zone:#6B4FA8;
   --shadow:0 1px 2px rgba(60,40,90,.06),0 6px 20px rgba(60,40,90,.06);
   --f-display:"Instrument Serif","Georgia",serif; --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:16px; --r-sm:10px;
@@ -23,12 +23,12 @@
   --bg:#16121D; --surface:#201A2A; --surface-2:#2A2236; --fg:#F2EDF8; --muted:#B1A7C4; --line:#3A3049;
   --lav:#6F5CA3; --lav-soft:#2D2540; --rose:#9C6675; --rose-soft:#3A2430; --violet:#BCA6F2; --violet-strong:#D3C4F8; --on-violet:#1A1326;
   --i1:#8C78C9; --i2:#D47A97; --i3:#F08BBE; --ok:#6CC79F; --warn:#E0A75A; --danger:#F08593;
-  --body:#2E2639; --body-line:#4A3E5C; --zone:#BCA6F2; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
+  --ovu:#24443F; --ovu-strong:#7FD3C2; --body:#2E2639; --body-line:#4A3E5C; --zone:#BCA6F2; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#16121D; --surface:#201A2A; --surface-2:#2A2236; --fg:#F2EDF8; --muted:#B1A7C4; --line:#3A3049;
   --lav:#6F5CA3; --lav-soft:#2D2540; --rose:#9C6675; --rose-soft:#3A2430; --violet:#BCA6F2; --violet-strong:#D3C4F8; --on-violet:#1A1326;
   --i1:#8C78C9; --i2:#D47A97; --i3:#F08BBE; --ok:#6CC79F; --warn:#E0A75A; --danger:#F08593;
-  --body:#2E2639; --body-line:#4A3E5C; --zone:#BCA6F2; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
+  --ovu:#24443F; --ovu-strong:#7FD3C2; --body:#2E2639; --body-line:#4A3E5C; --zone:#BCA6F2; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -116,6 +116,9 @@ main{display:flex;flex-direction:column;gap:18px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .day.per{color:#FFF}}
 .day.est{background:transparent;border:1.5px dashed var(--i2)}
 .day.spot{box-shadow:inset 0 0 0 2px var(--i2)}
+.day.ovw{background:var(--ovu)}
+.day.ovd::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--ovu-strong)}
+.day .dot.fsq{border-radius:2px}
 .day.today{border:2px solid var(--violet);font-weight:700}
 .day .dots{display:flex;gap:3px;height:6px}
 .day .dot{width:6px;height:6px;border-radius:50%}
@@ -146,6 +149,20 @@ legend,.lbl{font-weight:600;font-size:14px;padding:0;margin-bottom:2px}
 .hint{font-size:12.5px;color:var(--muted);font-weight:400}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px 3px 8px;border-radius:999px;background:var(--surface-2);white-space:nowrap;align-self:flex-start}
+.fpill i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.alert{background:var(--danger);color:#fff;border-radius:var(--r-sm);padding:12px 14px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:6px}
+.alert b{font-weight:700}
+.alert.soft{background:var(--rose-soft);color:var(--fg)}
+.fitem{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
+.fitem select{min-height:36px;padding:4px 8px;font-size:13px;width:auto}
+.durs{display:flex;flex-wrap:wrap;gap:6px}
+.durs label span{padding:6px 10px;font-size:13px}
+.pmrow{padding:12px;gap:8px;background:var(--bg)}
+.pmrow .grid3{grid-template-columns:.8fr .9fr 1.3fr}
+table.cmp td.num{white-space:nowrap}
+table.cmp td.wrap{white-space:normal}
 input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:16px}
 textarea{min-height:84px;resize:vertical}
 .choice{display:flex;flex-wrap:wrap;gap:8px}
@@ -286,7 +303,7 @@ const IC={
 const PAIN_TYPES=['Crampes','Brûlure','Coup de poignard','Lancinante','Pesanteur','Tiraillement','Pulsatile','Décharge électrique','Diffuse'];
 const ACTIVITIES=['Repos','Travail','Marche / sport','Repas','Rapport sexuel','Aller aux toilettes','Sommeil','Transport','Autre'];
 const IMPACTS=['Aucun','Léger','Modéré','Important','Incapacitant'];
-const RELIEFS=['Chaleur / bouillotte','Repos','Position allongée','Médicament','Bain chaud','Étirements','Respiration / relaxation','Rien n’a soulagé'];
+const RELIEFS=['Chaleur / bouillotte','Repos','Position allongée','Médicament','Bain chaud','Étirements','Respiration / relaxation','Kiné','Médecine douce','Rien n’a soulagé'];
 const DURATIONS=['Moins de 30 min','30 min à 1 h','1 à 3 h','3 à 6 h','6 à 12 h','Journée entière','Plusieurs jours'];
 const FLOWS=['Léger','Modéré','Abondant','Très abondant'];
 const MED_FORMS=['Comprimé','Gélule','Sachet','Sirop','Injection','Patch','Gel / crème','Anneau / implant','Suppositoire','Autre'];
@@ -315,7 +332,7 @@ const ZLABEL={};Object.values(ZONES).flat().forEach(z=>ZLABEL[z[0]]=z[1]);
 const MEALS=['Petit-déjeuner','Déjeuner','Dîner','Collation'];
 const REACTIONS=['Ballonnements','Douleurs abdominales','Nausées','Troubles digestifs','Reflux / brûlures','Fatigue'];
 const FOOD_SURV=['Gluten','Produits laitiers','Sucre / produits sucrés','Viande rouge','Charcuterie','Ultra-transformés','Fritures','Alcool','Café / caféine','Soja','Épices fortes'];
-const FOOD_ANTI=['Légumes','Fruits','Poissons gras','Oméga-3 (noix, lin, colza)','Légumineuses','Céréales complètes','Huile d’olive','Curcuma / gingembre','Thé vert'];
+const FOOD_ANTI=['Légumes','Fruits','Poissons gras','Oméga-3 (noix, lin, colza)','Légumineuses','Céréales complètes','Huile d’olive','Curcuma / gingembre','Thé vert','Herbes aromatiques'];
 const SUPP_SUGG=['Magnésium','Oméga-3','Vitamine D','Curcuma','Gingembre','Fer','Zinc','Vitamine B6','Vitamine B12','Probiotiques'];
 const SUPP_STATUS={en_cours:'En cours',suspendu:'Suspendu',termine:'Terminé'};
 const defaultFoodCats=()=>[...FOOD_SURV.map(n=>({n,k:'surv'})),...FOOD_ANTI.map(n=>({n,k:'anti'}))];
@@ -330,12 +347,209 @@ function seedFood(st){
   {id:'s3',name:'Vitamine D',dosage:'1 ampoule',form:'Autre',frequency:'Une fois par mois',times:[],start:d(150),end:d(60),reason:'Carence',comment:'',status:'termine'}];
  for(let n=88;n>=0;n--){const date=d(n);
   MEALS.forEach((meal,mi)=>{if(mi===3&&rnd()<.6)return;if(rnd()<.12)return;
-   const s=pickN(FOOD_SURV,Math.floor(rnd()*3)),a=pickN(FOOD_ANTI,1+Math.floor(rnd()*3));
-   const re=s.length>=2&&rnd()<.35?[pickN(REACTIONS.slice(0,4),1)[0]]:[];
-   st.meals.push({id:uid(),date,meal,cats:[...s,...a],text:'',reactions:re,reactionNote:''})});
+   const text=pickN(SEED_MEALS[meal],1)[0];const an=mealFromText(text,{},st.foodCats);
+   const re=an.color==='rouge'&&rnd()<.4?[pickN(REACTIONS.slice(0,4),1)[0]]:[];
+   st.meals.push({id:uid(),date,meal,text,...an,reactions:re,reactionNote:''})});
   if(n<=10&&n>=1)st.suppIntakes.push({id:uid(),suppId:'s1',date,time:'08:00',status:n===6?'oublie':'pris',qty:'1 comprimé',comment:''});
  }
  let w=61.2;for(let n=84;n>=0;n-=7){w+=(rnd()-.45)*.4;st.weights.push({id:uid(),date:d(n),kg:Math.round(w*10)/10,note:''})}
+}
+
+/* ---------- Alimentation : dictionnaire et analyse (tout se fait dans le téléphone) ---------- */
+// Format : type|catégorie|mots-clés séparés par des virgules. a = plutôt anti-inflammatoire, n = neutre, s = à surveiller.
+const FOOD_DICT_SRC=`
+s|Gluten|pâtes,pâte,spaghetti,spaghettis,tagliatelle,tagliatelles,penne,coquillettes,macaroni,fusilli,linguine,nouilles,ravioli,raviolis,gnocchi,semoule,blé,farine,pain,pain blanc,baguette,pain de mie,biscotte,cracker,crackers,wrap,tortilla,galette de blé,pain burger,panure,croûtons,boulgour blanc
+a|Céréales complètes|pâtes complètes,pain complet,pain aux céréales,pain de seigle,pain intégral,quinoa,riz complet,riz sauvage,riz brun,avoine,flocons d'avoine,son d'avoine,porridge,muesli,sarrasin,galette de sarrasin,galettes de sarrasin,boulgour,millet,épeautre,céréales complètes,pâtes semi-complètes,amarante
+n|Féculents|riz,riz blanc,riz basmati,riz thaï,pomme de terre,pommes de terre,patate,patates,purée,polenta,maïs,galette de riz,galettes de riz,vermicelles de riz,nouilles de riz,tapioca,pain sans gluten,pâtes sans gluten,pommes vapeur,pommes de terre vapeur
+a|Légumes|légume,légumes,légumes verts,brocoli,chou,chou-fleur,chou fleur,choux de bruxelles,chou rouge,chou kale,kale,épinard,épinards,salade,salade verte,laitue,roquette,mâche,mesclun,endive,courgette,aubergine,poivron,tomate,tomates cerises,carotte,betterave,haricots verts,haricot vert,petits pois,poireau,oignon,ail,échalote,céleri,fenouil,artichaut,asperge,concombre,radis,navet,potiron,courge,butternut,potimarron,champignon,cresson,blette,panais,patate douce,avocat,soupe,soupe de légumes,velouté,potage,gaspacho,crudités,poêlée de légumes,wok de légumes,légumes vapeur,légumes grillés,ratatouille,guacamole,olives,olive
+a|Fruits|fruit,fruits,pomme,poire,banane,orange,clémentine,mandarine,pamplemousse,citron,kiwi,fraise,framboise,myrtille,mûre,cassis,cerise,raisin,pêche,nectarine,abricot,prune,mangue,ananas,papaye,grenade,figue,melon,pastèque,fruits rouges,salade de fruits,compote,smoothie,fruits secs,dattes,pruneaux
+a|Poissons gras|saumon,saumon fumé,sardine,sardines,maquereau,hareng,truite,thon,anchois,poisson gras,sprat
+a|Oméga-3 (noix, lin, colza)|noix,amande,amandes,noisette,noisettes,graines de lin,lin,graines de chia,chia,huile de colza,colza,huile de noix,graines de courge,noix de cajou,pistache,pistaches,oléagineux,fruits à coque,graines,purée d'amande,noix du brésil
+a|Légumineuses|lentilles,lentille,lentilles corail,pois chiches,pois chiche,haricots rouges,haricots blancs,haricots secs,fèves,flageolets,houmous,hummus,dal,dahl,falafel,légumineuses,pois cassés
+a|Huile d’olive|huile d'olive,huile olive,pesto
+a|Curcuma / gingembre|curcuma,gingembre,cannelle,curry,lait d'or,golden milk
+a|Herbes aromatiques|persil,basilic,thym,romarin,coriandre,menthe,ciboulette,aneth,origan,herbes de provence,herbes
+a|Thé vert|thé vert,matcha
+s|Produits laitiers|lait,lait de vache,yaourt,yaourts,yogourt,fromage,fromages,fromage blanc,crème,crème fraîche,beurre,emmental,comté,camembert,mozzarella,parmesan,chèvre,feta,ricotta,mascarpone,petit suisse,skyr,cheddar,roquefort,brie,gruyère,kiri,babybel,boursin,fromage râpé,lait entier,crème liquide,béchamel
+s|Sucre / produits sucrés|sucre,bonbon,bonbons,gâteau,gâteaux,pâtisserie,biscuit,biscuits,chocolat,chocolat au lait,chocolat blanc,nutella,pâte à tartiner,confiture,miel,soda,sodas,coca,jus de fruit,jus d'orange,jus,sirop,dessert,cookie,cookies,brownie,muffin,donut,crème dessert,flan,madeleine,barre chocolatée,céréales,céréales sucrées,sucrerie,sucreries,macaron,éclair,sorbet,limonade,ice tea,viennoiserie,viennoiseries,tarte,glace
+s|Viande rouge|bœuf,boeuf,steak,steak haché,entrecôte,bavette,agneau,mouton,veau,viande rouge,rôti de bœuf,cheval,gigot,côte de bœuf,carpaccio,viande
+s|Charcuterie|jambon,jambon blanc,jambon cru,saucisson,saucisse,saucisses,lardons,lardon,bacon,chorizo,pâté,rillettes,merguez,salami,mortadelle,knacki,cervelas,andouillette,boudin,coppa,pancetta,foie gras,charcuterie
+s|Ultra-transformés|plat préparé,plat cuisiné,plat surgelé,nuggets,nugget,surimi,soupe instantanée,nouilles instantanées,biscuits apéritif,ketchup,mayonnaise,fast food,fast-food,mcdo,mcdonald's,kfc,sauce industrielle,cordon bleu,pizza surgelée,chips,céréales industrielles,gâteau industriel
+s|Fritures|frite,frites,friture,beignet,beignets,tempura,pané,panée,croquettes,samoussa,samoussas,nem,nems,churros,poisson pané,fried,panés
+s|Alcool|vin,vin rouge,vin blanc,bière,alcool,champagne,whisky,rhum,vodka,cocktail,apéritif,apéro,cidre,pastis,spritz,sangria,gin,mojito,digestif,porto,prosecco,verre de vin
+s|Café / caféine|café,expresso,espresso,cappuccino,latte,café au lait,energy drink,boisson énergisante,red bull,thé noir,déca
+s|Soja|soja,tofu,lait de soja,sauce soja,tempeh,edamame,miso,soupe miso,yaourt au soja
+s|Épices fortes|piment,harissa,curry fort,curry piquant,tabasco,sauce piquante,wasabi,cayenne,piquant,chili,sriracha
+n|Œufs|œuf,oeuf,œufs,oeufs,omelette,œuf dur,œufs brouillés,oeufs brouillés,œuf au plat
+n|Viandes blanches|poulet,dinde,canard,pintade,volaille,blanc de poulet,escalope,lapin,porc,côte de porc,filet mignon,rôti de porc,aiguillettes de poulet
+n|Poissons maigres|poisson,poisson blanc,cabillaud,colin,merlu,lieu,sole,bar,dorade,merlan,crevette,crevettes,moules,fruits de mer,calamar,calamars,saint-jacques,crabe,huîtres,gambas
+n|Boissons|eau,eau gazeuse,tisane,infusion,thé,lait d'amande,lait d'avoine,lait de riz,boisson végétale,bouillon,kombucha
+n|Autres|chocolat noir,vinaigrette,moutarde,sel,poivre,sauce tomate,cornichons,levure,vinaigre,épices,huile,huile de tournesol
+`;
+const FOOD_DISHES_SRC=`
+pizza=Gluten:s,Produits laitiers:s
+pizzas=Gluten:s,Produits laitiers:s
+carbonara=Gluten:s,Charcuterie:s,Produits laitiers:s
+pâtes carbo=Gluten:s,Charcuterie:s,Produits laitiers:s
+pâtes carbonara=Gluten:s,Charcuterie:s,Produits laitiers:s
+carbo=Gluten:s,Charcuterie:s,Produits laitiers:s
+bolognaise=Gluten:s,Viande rouge:s,Légumes:a
+pâtes bolognaise=Gluten:s,Viande rouge:s,Légumes:a
+bolo=Gluten:s,Viande rouge:s,Légumes:a
+lasagne=Gluten:s,Viande rouge:s,Produits laitiers:s
+lasagnes=Gluten:s,Viande rouge:s,Produits laitiers:s
+quiche=Gluten:s,Produits laitiers:s,Œufs:n
+quiche lorraine=Gluten:s,Produits laitiers:s,Charcuterie:s,Œufs:n
+croque monsieur=Gluten:s,Charcuterie:s,Produits laitiers:s
+croque-monsieur=Gluten:s,Charcuterie:s,Produits laitiers:s
+burger=Gluten:s,Viande rouge:s,Ultra-transformés:s
+hamburger=Gluten:s,Viande rouge:s,Ultra-transformés:s
+cheeseburger=Gluten:s,Viande rouge:s,Produits laitiers:s,Ultra-transformés:s
+kebab=Gluten:s,Viande rouge:s,Fritures:s,Ultra-transformés:s
+tacos=Gluten:s,Fritures:s,Produits laitiers:s,Ultra-transformés:s
+jambon beurre=Gluten:s,Charcuterie:s,Produits laitiers:s
+sandwich=Gluten:s
+hot dog=Gluten:s,Charcuterie:s,Ultra-transformés:s
+raclette=Produits laitiers:s,Charcuterie:s,Féculents:n
+tartiflette=Produits laitiers:s,Charcuterie:s,Féculents:n
+fondue=Produits laitiers:s,Gluten:s
+gratin=Produits laitiers:s,Féculents:n
+gratin dauphinois=Produits laitiers:s,Féculents:n
+croissant=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+croissants=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+pain au chocolat=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+chocolatine=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+brioche=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+crêpe=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+crêpes=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+gaufre=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+tiramisu=Sucre / produits sucrés:s,Produits laitiers:s,Café / caféine:s
+glace=Sucre / produits sucrés:s,Produits laitiers:s
+couscous=Gluten:s,Légumes:a,Légumineuses:a
+paella=Féculents:n,Poissons maigres:n,Charcuterie:s
+sushi=Féculents:n,Poissons gras:a,Soja:s
+sushis=Féculents:n,Poissons gras:a,Soja:s
+maki=Féculents:n,Poissons gras:a,Soja:s
+makis=Féculents:n,Poissons gras:a,Soja:s
+poke=Féculents:n,Poissons gras:a,Légumes:a,Soja:s
+poke bowl=Féculents:n,Poissons gras:a,Légumes:a,Soja:s
+chili con carne=Viande rouge:s,Légumineuses:a,Épices fortes:s
+hachis parmentier=Viande rouge:s,Féculents:n,Produits laitiers:s
+blanquette=Viande rouge:s,Produits laitiers:s
+pot au feu=Viande rouge:s,Légumes:a
+pot-au-feu=Viande rouge:s,Légumes:a
+choucroute=Charcuterie:s,Légumes:a
+cassoulet=Charcuterie:s,Légumineuses:a
+salade niçoise=Légumes:a,Poissons gras:a,Œufs:n
+salade composée=Légumes:a
+salade césar=Légumes:a,Viandes blanches:n,Produits laitiers:s,Gluten:s
+taboulé=Gluten:s,Légumes:a,Huile d’olive:a
+steak frites=Viande rouge:s,Fritures:s
+fish and chips=Fritures:s,Poissons maigres:n
+cordon bleu=Ultra-transformés:s,Fritures:s,Charcuterie:s,Produits laitiers:s
+granola=Céréales complètes:a,Sucre / produits sucrés:s
+mousse au chocolat=Sucre / produits sucrés:s,Œufs:n
+yaourt aux fruits=Produits laitiers:s,Sucre / produits sucrés:s
+pain perdu=Gluten:s,Sucre / produits sucrés:s,Produits laitiers:s
+`;
+const FOOD_STOP=new Set(('avec et un une de du des la le les l au aux à a en sur petit petite petits petites grand grande gros grosse bol verre tasse assiette part parts tranche tranches morceau morceaux cuillère cuillères peu beaucoup mon ma mes puis plus sans pour dans j ai mangé mange manger bu bois pris prise repas midi soir matin chez maison fait faite fais quelques quelque d deux trois quatre cinq demi moitié encore aussi y ou bien très un peu sauce plat accompagné accompagnée accompagnés façon style genre type light zéro zero nature natures maison frais fraîche fraîches frais cuit cuite cuits cuites vapeur grillé grillée grillés poêlé rôti rôtie four cru crue crus nouveau dernier dernière ce cette ces son sa ses leur leurs moi elle il on avoir être été était juste seulement environ vers heure heures h min').split(' '));
+const foodNorm=s=>s.toLowerCase().replace(/[’'`]/g,' ').replace(/[^a-zàâäçéèêëîïôöùûüÿœæ0-9\s-]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
+const sing=w=>w.length>3&&/[sx]$/.test(w)&&!/(ss|ous|is|us|as)$/.test(w)?w.slice(0,-1):w;
+const toKey=s=>foodNorm(s).split(' ').map(sing).join(' ');
+const FOOD_INDEX=(()=>{const idx=new Map();const add=(k,parts,label)=>{if(!k)return;if(!idx.has(k))idx.set(k,{parts,label});const u=deacc(k);if(!idx.has(u))idx.set(u,{parts,label})};
+ FOOD_DISHES_SRC.trim().split('\n').forEach(l=>{const[k,v]=l.split('=');add(toKey(k),v.split(',').map(x=>{const[c,t]=x.split(':');return {cat:c,kind:{a:'anti',s:'surv',n:'neutre'}[t]}}),k)});
+ FOOD_DICT_SRC.trim().split('\n').forEach(l=>{const[t,c,ws]=l.split('|');const kind={a:'anti',s:'surv',n:'neutre'}[t];ws.split(',').forEach(w=>add(toKey(w),[{cat:c,kind}],w))});
+ return idx})();
+const FOOD_SINGLE=[...FOOD_INDEX.keys()].filter(k=>!k.includes(' ')&&k.length>=4);
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;let best=d[0];for(let j=1;j<=b.length;j++){const tmp=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=tmp;if(d[j]<best)best=d[j]}if(best>max)return max+1}return d[b.length]}
+// Analyse un texte libre. custom = aliments classés par l'utilisatrice {clé: 'anti'|'neutre'|'surv'}
+function analyzeMeal(text,custom){
+ custom=custom||{};const toks=foodNorm(text||'').split(' ').filter(Boolean);const items=[];let i=0;
+ const look=k=>{if(custom[k])return {parts:[{cat:k,kind:custom[k]}],label:k,custom:true};const e=FOOD_INDEX.get(k)||FOOD_INDEX.get(deacc(k));return e?{...e}:null};
+ while(i<toks.length){let hit=null,len=0;
+  for(let n=Math.min(4,toks.length-i);n>=1;n--){const k=toks.slice(i,i+n).map(sing).join(' ');const e=look(k);if(e){hit={...e,key:k,w:toks.slice(i,i+n).join(' ')};len=n;break}}
+  if(!hit){const w=toks[i];const k=sing(w);
+   if(!FOOD_STOP.has(w)&&!/^\d+$/.test(w)&&w.length>2){
+    let best=null;if(k.length>=4){const max=k.length>=8?2:1;for(const c of FOOD_SINGLE){const dd=lev(deacc(k),deacc(c),max);if(dd<=max){const sc=dd*10+(c.length>k.length?0:1)+(c[c.length-1]===k[k.length-1]?0:2);if(!best||sc<best.d)best={c,d:sc}}}}
+    if(best){const e=look(best.c);hit={...e,key:best.c,w,fuzzy:true}}else hit={key:k,w,unknown:true}}
+   len=1}
+  if(hit){if(custom[hit.key]&&!hit.custom)hit.parts=[{cat:hit.key,kind:custom[hit.key]}];
+   if(!items.some(x=>x.key===hit.key))items.push(hit)}
+  i+=len}
+ return items.map(x=>x.unknown?{w:x.w,key:x.key,unknown:true}:{w:x.w,key:x.key,parts:x.parts,label:x.label,...(x.fuzzy?{fuzzy:true}:{})});
+}
+function foodColorOf(parts){let a=0,s=0;parts.forEach(p=>{if(p.kind==='anti')a++;else if(p.kind==='surv')s++});if(a+s===0)return null;const r=a/(a+s);return r>=0.6?'vert':r<=0.3?'rouge':'orange'}
+const FOOD_COL={vert:{c:'var(--ok)',l:'Repas riche en anti-inflammatoires',d:'Journée riche en anti-inflammatoires'},orange:{c:'var(--warn)',l:'Repas mixte',d:'Journée mixte'},rouge:{c:'var(--danger)',l:'Peu d’anti-inflammatoires',d:'Peu d’anti-inflammatoires ce jour'}};
+const KIND_COL={anti:'var(--ok)',neutre:'var(--muted)',surv:'var(--i2)'};
+const KIND_LBL={anti:'Anti-inflammatoire',neutre:'Neutre',surv:'À surveiller'};
+const SEED_MEALS={'Petit-déjeuner':['porridge avec banane et amandes','pain complet, beurre et confiture, café','yaourt nature, muesli et fraises','croissant et café au lait','tartines de pain complet avec avocat et thé vert','céréales avec lait et jus d’orange','œufs brouillés, pain complet et kiwi','smoothie banane myrtilles et graines de chia'],
+ 'Déjeuner':['salade de quinoa avec saumon et tomates','pâtes carbonara et un coca','poulet, riz et brocolis','burger frites','lentilles corail au curry avec riz complet','sandwich jambon beurre et chips','soupe de légumes, pain et fromage','pizza et salade verte','poisson blanc, patate douce et haricots verts','taboulé, poulet et une pomme','sushis et soupe miso','steak frites et salade','pois chiches, épinards, avocat et huile d’olive'],
+ 'Dîner':['soupe de potiron et pain complet','maquereau, pommes de terre vapeur et salade','quiche lorraine et salade verte','omelette aux champignons et courgettes','lasagnes et un verre de vin','curry de légumes et riz basmati','raclette et charcuterie','saumon, quinoa et poêlée de légumes','pâtes bolognaise et parmesan','ratatouille, riz complet et œuf'],
+ 'Collation':['une pomme et quelques noix','chocolat noir et thé vert','biscuits et café','yaourt et compote','banane et amandes','gâteau au chocolat']};
+
+/* ---------- Activité physique, praticiens, effets secondaires, médicaments antidouleur ---------- */
+const ACT_FAMS=[['cardio','Cardio'],['muscu','Musculation'],['yoga','Yoga & Pilates'],['douce','Douce']];
+const ACT_HINT={cardio:'course, vélo, natation, danse…',muscu:'renforcement, poids, machines…',yoga:'yoga, pilates, stretching, gainage doux…',douce:'marche, étirements légers…'};
+const ACT_DUR=[[15,'15 min'],[30,'30 min'],[45,'45 min'],[60,'1 h'],[90,'1 h 30'],[120,'2 h et +']];
+const MD_TYPES=['Ostéopathie','Acupuncture','Sophrologie','Hypnose','Naturopathie','Réflexologie','Yoga thérapeutique','Psychologue','Diététicienne','Médecine chinoise','Shiatsu','Chiropraxie'];
+const SE_TYPES=['Saignements / spotting','Prise de poids','Maux de tête','Nausées','Troubles de l’humeur','Baisse de libido','Acné','Sécheresse vaginale','Bouffées de chaleur','Fatigue','Douleurs mammaires','Chute de cheveux','Troubles du sommeil','Troubles digestifs'];
+const SE_INT=['Léger','Modéré','Important'];
+// Repères adultes généraux pour les alertes. À FAIRE VALIDER PAR UN PHARMACIEN avant toute diffusion.
+const PM_FAMS={ains:'AINS',para:'Paracétamol',spasmo:'Antispasmodique',trait:'Mon traitement'};
+const PM_NAMES={
+ ains:[['Ibuprofène','ibuprofene',400],['Advil','ibuprofene',200],['Nurofen','ibuprofene',200],['Spedifen','ibuprofene',400],['Antarène','ibuprofene',400],['Kétoprofène','ketoprofene',100],['Profénid','ketoprofene',100],['Naproxène','naproxene',550],['Apranax','naproxene',550],['Antadys (flurbiprofène)','flurbiprofene',100],['Ponstyl (acide méfénamique)','mefenamique',250],['Aspirine','aspirine',500]],
+ para:[['Paracétamol','paracetamol',1000],['Doliprane','paracetamol',1000],['Dafalgan','paracetamol',1000],['Efferalgan','paracetamol',1000]],
+ spasmo:[['Spasfon','phloroglucinol',80],['Phloroglucinol','phloroglucinol',80],['Débridat (trimébutine)','trimebutine',100]]};
+const PM_SUB={ibuprofene:{l:'ibuprofène',max:1200,gap:6,fam:'ains'},ketoprofene:{l:'kétoprofène',max:300,fam:'ains'},naproxene:{l:'naproxène',max:1100,fam:'ains'},flurbiprofene:{l:'flurbiprofène',max:300,fam:'ains'},mefenamique:{l:'acide méfénamique',max:1500,fam:'ains'},aspirine:{l:'aspirine',max:3000,fam:'ains'},paracetamol:{l:'paracétamol',max:4000,gap:4,fam:'para'},phloroglucinol:{l:'phloroglucinol',max:480,fam:'spasmo'},trimebutine:{l:'trimébutine',max:300,fam:'spasmo'}};
+const PARA_COMBOS=[['ixprim',325],['zaldiar',325],['codoliprane',400],['dafalgan codéiné',500],['dafalgan codeine',500],['klipal',600],['lamaline',300],['izalgi',500],['prontalgine',400]];
+function pmLookup(fam,name){const n=deacc((name||'').toLowerCase());const hit=(PM_NAMES[fam]||[]).find(x=>n.startsWith(deacc(x[0].toLowerCase()).split(' (')[0]));if(hit)return {sub:hit[1],mg:hit[2]};
+ if(fam==='ains'){if(/ibupro|advil|nurofen|spedifen|antaren/.test(n))return {sub:'ibuprofene',mg:400};if(/keto|profenid/.test(n))return {sub:'ketoprofene',mg:100};if(/naprox|apranax/.test(n))return {sub:'naproxene',mg:550}}
+ if(fam==='para')return {sub:'paracetamol',mg:1000};if(fam==='spasmo'&&/spasf|phloro/.test(n))return {sub:'phloroglucinol',mg:80};return {sub:null,mg:''}}
+function paraComboMg(name){const n=deacc((name||'').toLowerCase());const c=PARA_COMBOS.find(x=>n.includes(deacc(x[0])));return c?c[1]:''}
+
+/* ---------- Aides version 0.3 ---------- */
+// Analyse d'un texte de repas → éléments reconnus, catégories (hors neutres) et couleur
+function mealFromText(text,custom,cats){
+ const items=analyzeMeal(text,custom);const kinds={};(cats||[]).forEach(c=>kinds[c.n]=c.k);
+ const parts=items.filter(x=>!x.unknown).flatMap(x=>x.parts);
+ const c=[...new Set(parts.filter(p=>p.kind!=='neutre').map(p=>p.cat))];
+ return {items,cats:c,color:foodColorOf(parts)};
+}
+const isAsNeeded=m=>/si besoin/i.test(m.frequency||'');
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const eur=n=>(Math.round(n*100)/100).toFixed(2).replace('.',',')+' €';
+const sessPractice=x=>x.kind==='kine'?'Kinésithérapie':(x.type||'Médecine douce');
+function guessFam(x,meds){if(x.fam)return x.fam;const m=x.medId&&meds.find(y=>y.id===x.medId);if(m&&!isAsNeeded(m))return 'trait';
+ const n=deacc((x.name||'').toLowerCase());if(/ibupro|advil|nurofen|keto|profenid|naprox|apranax|antadys|ponstyl|aspirin|ains|anti.inflam/.test(n))return 'ains';
+ if(/paracet|doliprane|dafalgan|efferalgan/.test(n))return 'para';if(/spasf|phloro|debridat|antispasm/.test(n))return 'spasmo';return 'autre'}
+function ensureV3(st){
+ st.settings=Object.assign({estPer:true,estOvu:true},st.settings||{});
+ ['pracs','sessions','activities'].forEach(k=>{if(!Array.isArray(st[k]))st[k]=[]});
+ if(!st.foodCustom||typeof st.foodCustom!=='object')st.foodCustom={};
+ if(Array.isArray(st.foodCats)&&!st.foodCats.some(c=>c.n==='Herbes aromatiques'))st.foodCats.push({n:'Herbes aromatiques',k:'anti'});
+ (st.pains||[]).forEach(p=>{(p.meds||[]).forEach(x=>{if(!x.fam){x.fam=guessFam(x,st.meds||[]);if(x.n==null){const m=/^(\d+(?:[.,]\d+)?)/.exec(x.dose||'');x.n=m?num(m[1]):'';x.mg=x.fam==='ains'||x.fam==='para'||x.fam==='spasmo'?pmLookup(x.fam,x.name).mg:''}}})});
+ (st.meds||[]).forEach(m=>{if(!m.se)m.se={has:false,list:[]};if(m.paraMg==null)m.paraMg=paraComboMg(m.name+' '+(m.brand||''))||''});
+ const kinds={};(st.foodCats||[]).forEach(c=>kinds[c.n]=c.k);
+ (st.meals||[]).forEach(m=>{if(m.color===undefined){if(m.text&&!m.items){Object.assign(m,mealFromText(m.text,st.foodCustom,st.foodCats))}
+   else{m.color=foodColorOf((m.cats||[]).map(c=>({kind:kinds[c]||st.foodCustom[c]||'surv'})))}}});
+ if(st.demo&&!st._v3){
+  const d=n=>addDays(today(),-n);
+  if((st.meals||[]).length&&!st.meals.some(m=>m.text)){st.meals=[];st.suppIntakes=[];st.weights=[];seedFood(st)}
+  st.pracs=[{id:'pk1',kind:'kine',type:'Kinésithérapie',name:'Mme Durand',city:'Lyon'},{id:'pm1',kind:'md',type:'Ostéopathie',name:'M. Petit',city:'Villeurbanne'},{id:'pm2',kind:'md',type:'Sophrologie',name:'Mme Roux',city:'Lyon'}];
+  const ses=(n,p,motif,paid,secu,mut,res)=>({id:uid(),date:d(n),time:'18:00',kind:p.kind,type:p.type,pracId:p.id,name:p.name,city:p.city,motif,ressenti:res||'',paid:String(paid),secu:String(secu),mut:String(mut),painId:''});
+  const [k,o,so]=st.pracs;
+  st.sessions=[ses(-3,k,'Rééducation périnéale','','','',''),ses(4,k,'Rééducation périnéale',35,12.9,15,'Moins de tensions après la séance'),ses(18,k,'Douleurs pelviennes',35,12.9,15,''),ses(32,k,'Douleurs pelviennes',35,12.9,15,'Soulagement le soir même'),ses(46,k,'Bilan kiné',40,15.6,15,''),
+   ses(25,o,'Douleurs lombaires',60,0,30,'Dos plus souple pendant 3 jours'),ses(80,o,'Douleurs lombaires',60,0,30,''),ses(11,so,'Gestion de la douleur',50,0,25,'Utile pour la respiration'),ses(390,o,'Douleurs lombaires',55,0,25,'')];
+  const lp=(st.pains||[]).filter(p=>p.intensity>=6).slice(-2);
+  lp.forEach(p=>{p.relief=[...new Set([...(p.relief||[]),'Kiné'])];p.kine={name:k.name,city:k.city};st.sessions.push({id:uid(),date:p.date,time:p.start||'',kind:'kine',type:'Kinésithérapie',pracId:k.id,name:k.name,city:k.city,motif:'Douleur',ressenti:'',paid:'',secu:'',mut:'',painId:p.id})});
+  let r=7;const rnd=()=>{r=(r*16807)%2147483647;return (r-1)/2147483646};
+  st.activities=[];for(let n=30;n>=0;n--){if(rnd()<.45){const f={};if(rnd()<.5)f.douce=[30,45,60][Math.floor(rnd()*3)];if(rnd()<.35)f.yoga=[30,45,60][Math.floor(rnd()*3)];if(rnd()<.25)f.cardio=[30,45][Math.floor(rnd()*2)];if(rnd()<.15)f.muscu=45;
+   st.activities.push(Object.keys(f).length?{id:uid(),date:d(n),yes:true,fams:f}:{id:uid(),date:d(n),yes:false,fams:{}})}}
+  const m2=(st.meds||[]).find(m=>m.id==='m2');if(m2)m2.se={has:true,list:[{type:'Saignements / spotting',start:d(30),int:'Modéré',present:true,end:'',comment:'Surtout le premier mois'},{type:'Troubles de l’humeur',start:d(38),int:'Léger',present:false,end:d(20),comment:''}]};
+  const m1=(st.meds||[]).find(m=>m.id==='m1');if(m1)m1.se={has:true,list:[{type:'Saignements / spotting',start:d(190),int:'Important',present:false,end:d(45),comment:'Saignements irréguliers'}]};
+ }
+ st._v3=true;
 }
 
 /* ---------- Données ---------- */
@@ -351,7 +565,7 @@ function seed(){
    {id:'m2',name:'Diénogest',brand:'Exemple',substance:'Diénogest',dosage:'2 mg',form:'Comprimé',posology:'1 comprimé par jour',frequency:'Tous les jours',start:d(44),end:'',reason:'Endométriose',doctor:'Dr Martin, gynécologue',comment:'',status:'en_cours',replacedBy:'',changeReason:'',times:['21:00']},
    {id:'m3',name:'Ibuprofène',brand:'Exemple',substance:'Ibuprofène',dosage:'400 mg',form:'Comprimé',posology:'Tel que prescrit, en cas de douleur',frequency:'Si besoin',start:d(210),end:'',reason:'Douleurs',doctor:'Médecin traitant',comment:'',status:'en_cours',replacedBy:'',changeReason:'',times:[]}
   ],
-  periods:[{id:uid(),start:d(72),end:d(67),flow:'Abondant',irregular:false,note:''},{id:uid(),start:d(44),end:d(39),flow:'Modéré',irregular:false,note:''},{id:uid(),start:d(16),end:d(11),flow:'Abondant',irregular:false,note:'Douleurs les 2 premiers jours'}],
+  periods:[{id:uid(),start:d(100),end:d(95),flow:'Modéré',irregular:false,note:''},{id:uid(),start:d(72),end:d(67),flow:'Abondant',irregular:false,note:''},{id:uid(),start:d(44),end:d(39),flow:'Modéré',irregular:false,note:''},{id:uid(),start:d(16),end:d(11),flow:'Abondant',irregular:false,note:'Douleurs les 2 premiers jours'}],
   spotting:[{id:uid(),date:d(30)},{id:uid(),date:d(29)}],
   events:[{id:uid(),date:d(-5),title:'Échographie pelvienne',type:'Examen'}],
   appts:[
@@ -367,7 +581,7 @@ function seed(){
    const v=near?4+Math.round(rnd()*5):1+Math.round(rnd()*4);
    const zs=[pick(['uterus','fig','fid','uterus']),...(rnd()<.5?[pick(['lomb_g','lomb_d','sacrum','vessie','perinee'])]:[])];
    const took=v>=6;
-   st.pains.push({id:uid(),date,start:pad(7+Math.floor(rnd()*13))+':'+pick(['00','15','30','45']),end:'',duration:pick(DURATIONS.slice(0,5)),intensity:v,types:[pick(PAIN_TYPES.slice(0,5))],zones:[...new Set(zs)],side:pick(['Gauche','Droite','Les deux']),desc:'',activity:pick(ACTIVITIES),impact:Math.min(4,Math.round(v/2.5)),relief:[pick(RELIEFS.slice(0,6))],medTaken:took,meds:took?[{name:'Ibuprofène',medId:'m3',dose:'1 comprimé',time:'12:00'},...(rnd()<.4?[{name:'Antispasmodique (exemple)',medId:'',dose:'2 comprimés',time:'12:00'}]:[])]:[],reliefLevel:took?pick(['partiel','partiel','total','absent']):'',sideEffect:''});
+   st.pains.push({id:uid(),date,start:pad(7+Math.floor(rnd()*13))+':'+pick(['00','15','30','45']),end:'',duration:pick(DURATIONS.slice(0,5)),intensity:v,types:[pick(PAIN_TYPES.slice(0,5))],zones:[...new Set(zs)],side:pick(['Gauche','Droite','Les deux']),desc:'',activity:pick(ACTIVITIES),impact:Math.min(4,Math.round(v/2.5)),relief:[pick(RELIEFS.slice(0,6))],medTaken:took,meds:took?[{fam:'ains',name:'Ibuprofène',n:1,mg:400,time:'12:00'},...(rnd()<.4?[{fam:'spasmo',name:'Spasfon',n:2,mg:80,time:'12:00'}]:[])]:[],reliefLevel:took?pick(['partiel','partiel','total','absent']):'',sideEffect:''});
   }
   if(rnd()<.35){
    const names=[...new Set([pick(DEFAULT_SYMPTOMS.slice(0,4)),...(rnd()<.4?[pick(DEFAULT_SYMPTOMS)]:[])])];
@@ -376,15 +590,16 @@ function seed(){
  }
  for(let n=9;n>=1;n--) st.intakes.push({id:uid(),medId:'m2',date:d(n),time:'21:00',qty:'1 comprimé',status:n===4?'oublie':'pris',comment:''});
  seedFood(st);
+ ensureV3(st);
  return st;
 }
-function empty(){return {demo:false,profile:{prenom:''},theme:S?S.theme:'system',symptomTypes:DEFAULT_SYMPTOMS.slice(),meds:[],periods:[],spotting:[],events:[],appts:[],pains:[],symptoms:[],intakes:[],foodCats:defaultFoodCats(),meals:[],supps:[],suppIntakes:[],weights:[]}}
+function empty(){return {demo:false,profile:{prenom:''},theme:S?S.theme:'system',symptomTypes:DEFAULT_SYMPTOMS.slice(),meds:[],periods:[],spotting:[],events:[],appts:[],pains:[],symptoms:[],intakes:[],foodCats:defaultFoodCats(),meals:[],supps:[],suppIntakes:[],weights:[],settings:{estPer:true,estOvu:true},pracs:[],sessions:[],activities:[],foodCustom:{},_v3:true}}
 function load(){try{const raw=localStorage.getItem(KEY);if(raw)return JSON.parse(raw)}catch(e){}return seed()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 S=load();
 
 /* ---------- État d'interface ---------- */
-const ui={tab:'accueil',sub:'calendrier',month:today().slice(0,7),range:90,cmpA:null,cmpB:null};
+const ui={tab:'accueil',sub:'calendrier',month:today().slice(0,7),range:90,cmpA:null,cmpB:null,sessKind:'all',sessYear:'all'};
 
 /* ---------- Calculs ---------- */
 const medById=id=>S.meds.find(m=>m.id===id);
@@ -397,19 +612,24 @@ function cycleInfo(){
  const avgDur=durs.length?Math.round(durs.reduce((a,b)=>a+b,0)/durs.length):5;
  const last=st[st.length-1];
  const day=diff(last,today())+1;
- const next=avg?addDays(last,avg):null;
- return {avg,avgDur,last,day,next,lens};
+ const ok=lens.length>=3;const need=Math.max(0,3-lens.length);
+ const preds=[];if(ok){const t=today();for(let k=1;preds.length<6&&k<40;k++){const s=addDays(last,avg*k);if(s>=t||addDays(s,avgDur-1)>=t)preds.push({start:s,ovu:addDays(s,-14)})}}
+ const next=preds.length?preds[0].start:null;
+ return {avg,avgDur,last,day,next,lens,ok,need,preds};
 }
 function periodDay(date){return S.periods.find(p=>date>=p.start&&date<=(p.end||addDays(p.start,6)))}
-function estDays(){const c=cycleInfo();if(!c||!c.next)return new Set();const s=new Set();let n=c.next;
- if(n<today()) return s; for(let i=0;i<c.avgDur;i++)s.add(addDays(n,i));return s}
+function estDays(){const out={per:new Set(),ovu:new Set(),ovd:new Set()};const c=cycleInfo();if(!c||!c.ok)return out;const st=S.settings||{};
+ c.preds.forEach(p=>{if(st.estPer!==false)for(let i=0;i<c.avgDur;i++)out.per.add(addDays(p.start,i));
+  if(st.estOvu!==false){out.ovd.add(p.ovu);for(let i=-4;i<=1;i++)out.ovu.add(addDays(p.ovu,i))}});return out}
+const EST_NOTE='Estimations à titre informatif uniquement. Elles ne permettent ni d’éviter ni de favoriser une grossesse. Un traitement hormonal peut modifier ou supprimer les règles et l’ovulation.';
 function painByDay(from,to){const m={};S.pains.forEach(p=>{if(p.date>=from&&p.date<=to)m[p.date]=Math.max(m[p.date]??0,+p.intensity)});return m}
 function medActiveOn(m,date){return date>=m.start&&date<=(m.end||'9999-12-31')}
 function nextEvent(){
  const t=today();const items=[];
  S.appts.filter(a=>a.date>=t).forEach(a=>items.push({date:a.date,label:`${a.specialty||'Rendez-vous'} · ${a.pro}`,sub:a.time?('à '+a.time):'',kind:'Rendez-vous'}));
  S.events.filter(e=>e.date>=t).forEach(e=>items.push({date:e.date,label:e.title,sub:e.type,kind:'Événement'}));
- const c=cycleInfo();if(c&&c.next&&c.next>=t)items.push({date:c.next,label:'Prochaines règles',sub:'Estimation approximative',kind:'Cycle'});
+ (S.sessions||[]).filter(x=>x.date>=t).forEach(x=>items.push({date:x.date,label:sessPractice(x)+(x.name?' · '+x.name:''),sub:x.time?('à '+x.time):'',kind:'Séance'}));
+ const c=cycleInfo();if(c&&c.next&&c.next>=t&&(S.settings||{}).estPer!==false)items.push({date:c.next,label:'Prochaines règles',sub:'Estimation approximative',kind:'Cycle'});
  return items.sort((a,b)=>a.date.localeCompare(b.date))[0];
 }
 
@@ -491,6 +711,7 @@ function viewAccueil(){
  const name=S.profile.prenom?` ${esc(S.profile.prenom)}`:'';
  return `
  <section class="hello"><h1>${hi}${name}</h1><p>${cap(fdl(t))}${c?` · jour ${c.day} du cycle <span class="small">(estimation)</span>`:''}</p></section>
+ ${homeAlert()}
  <section class="card today"><div class="eyebrow">Ma journée</div>
   <div class="stats">
    <div class="stat"><b>${maxT??'–'}</b><span>${pT.length?`intensité max · ${pT.length} douleur${pT.length>1?'s':''}`:'aucune douleur notée'}</span></div>
@@ -524,11 +745,12 @@ function subCal(){
  const [y,m]=ui.month.split('-').map(Number);const first=new Date(y,m-1,1);
  const startOff=(first.getDay()+6)%7;const gridStart=iso(new Date(y,m-1,1-startOff));
  const est=estDays();const pains=painByDay(addDays(gridStart,0),addDays(gridStart,41));
- const spots=new Set(S.spotting.map(s=>s.date));const appts=new Set([...S.appts.map(a=>a.date),...S.events.map(e=>e.date)]);
+ const spots=new Set(S.spotting.map(s=>s.date));const appts=new Set([...S.appts.map(a=>a.date),...S.events.map(e=>e.date),...(S.sessions||[]).map(s=>s.date)]);
  const t=today();let cells='';
  for(let i=0;i<42;i++){const d=addDays(gridStart,i);const dd=parse(d);
-  const cls=['day'];if(dd.getMonth()!==m-1)cls.push('out');if(periodDay(d))cls.push('per');else if(est.has(d))cls.push('est');if(spots.has(d))cls.push('spot');if(d===t)cls.push('today');
+  const cls=['day'];if(dd.getMonth()!==m-1)cls.push('out');if(periodDay(d))cls.push('per');else if(est.per.has(d))cls.push('est');else if(est.ovu.has(d))cls.push('ovw');if(est.ovd.has(d)&&!periodDay(d))cls.push('ovd');if(spots.has(d))cls.push('spot');if(d===t)cls.push('today');
   const dots=[];if(pains[d]!=null)dots.push(`<i class="dot" style="background:${icol(pains[d])}"></i>`);if(appts.has(d))dots.push('<i class="dot" style="background:var(--violet)"></i>');
+  const fc=dayFoodColor(d);if(fc)dots.push(`<i class="dot fsq" style="background:${FOOD_COL[fc].c}" title="${FOOD_COL[fc].l}"></i>`);
   cells+=`<button class="${cls.join(' ')}" data-act="day" data-v="${d}" aria-label="${fdl(d)}">${dd.getDate()}<span class="dots">${dots.join('')}</span></button>`}
  const c=cycleInfo();
  const title=cap(first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'}));
@@ -536,14 +758,17 @@ function subCal(){
  return `<section class="card">
   <div class="between"><button class="iconbtn" data-act="month" data-v="-1" aria-label="Mois précédent">${IC.left}</button><h2 style="font-family:var(--f-display);font-weight:400;font-size:24px">${title}</h2><button class="iconbtn" data-act="month" data-v="1" aria-label="Mois suivant">${IC.right}</button></div>
   <div class="cal">${['L','M','M','J','V','S','D'].map(x=>`<div class="dow">${x}</div>`).join('')}${cells}</div>
-  <div class="legend"><span><i class="sw" style="background:var(--rose)"></i>Règles</span><span><i class="sw" style="border:1.5px dashed var(--i2)"></i>Estimation</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--i2)"></i>Spotting</span><span><i class="dot sw" style="background:var(--i2);width:8px;height:8px;border-radius:50%"></i>Douleur</span><span><i class="sw" style="background:var(--violet);width:8px;height:8px;border-radius:50%"></i>Rendez-vous</span></div>
+  <div class="legend"><span><i class="sw" style="background:var(--rose)"></i>Règles</span><span><i class="sw" style="border:1.5px dashed var(--i2)"></i>Règles estimées</span><span><i class="sw" style="background:var(--ovu)"></i>Ovulation estimée</span><span><i class="sw" style="box-shadow:inset 0 0 0 2px var(--i2)"></i>Spotting</span><span><i class="dot sw" style="background:var(--i2);width:8px;height:8px;border-radius:50%"></i>Douleur</span><span><i class="sw" style="background:var(--violet);width:8px;height:8px;border-radius:50%"></i>Rendez-vous / séance</span><span><i class="sw" style="background:var(--ok);width:8px;height:8px;border-radius:2px"></i>Alimentation du jour</span></div>
   <p class="small muted">Touchez un jour pour voir le détail ou ajouter une information.</p>
+  ${c&&c.ok&&((S.settings||{}).estPer!==false||(S.settings||{}).estOvu!==false)?`<p class="note">${EST_NOTE}</p>`:''}
  </section>
  <div class="row"><button class="btn" data-act="newPeriod">${IC.drop} Début des règles</button><button class="btn soft" data-act="newSpot">Spotting</button><button class="btn soft" data-act="newEvent">Événement</button></div>
  <section class="card"><h2>Mon cycle</h2>
   ${c?`<div class="kpis"><div class="kpi"><b>${c.avg?c.avg+' j':'–'}</b><span>durée moyenne du cycle</span></div><div class="kpi"><b>${c.avgDur} j</b><span>durée moyenne des règles</span></div></div>
-  ${c.next?`<p>Prochaines règles estimées vers le <b>${fdl(c.next)}</b>.</p>`:''}
-  <p class="note"><b>Estimation approximative</b>, calculée à partir de vos cycles passés. Elle ne doit <b>pas</b> être utilisée comme méthode de contraception.</p>`:'<p class="muted">Enregistrez le début de vos règles pour voir vos cycles.</p>'}
+  ${!c.ok?`<p class="note">Les estimations apparaissent après <b>3 cycles complets</b> enregistrés. Encore ${c.need} cycle${c.need>1?'s':''} à enregistrer (notez chaque début de règles).</p>`:`
+  ${(S.settings||{}).estPer!==false?`<div><div class="eyebrow" style="margin-bottom:6px">Règles estimées · 6 prochains mois</div><div class="chips">${c.preds.map(p=>`<span class="tag r">${fd(p.start)}</span>`).join('')}</div></div>`:''}
+  ${(S.settings||{}).estOvu!==false?`<div><div class="eyebrow" style="margin-bottom:6px">Ovulation estimée</div><div class="chips">${c.preds.map(p=>`<span class="tag" style="background:var(--ovu)">${fd(p.ovu)}</span>`).join('')}</div></div>`:''}
+  <p class="note"><b>Estimations approximatives</b>, calculées à partir de vos cycles passés. ${EST_NOTE} Vous pouvez les masquer dans Mon espace.</p>`}`:'<p class="muted">Enregistrez le début de vos règles pour voir vos cycles.</p>'}
   ${per.length?`<div class="list">${per.map(p=>`<button class="entry" data-act="editPeriod" data-v="${p.id}"><div class="badge" style="background:var(--rose);color:#3A1E28">${IC.drop}</div><div class="body"><span class="t">${fd(p.start)} → ${p.end?fd(p.end):'en cours'}</span><span class="small muted">${p.end?(diff(p.start,p.end)+1)+' jours · ':''}${esc(p.flow)}${p.irregular?' · cycle irrégulier':''}</span>${p.note?`<span class="small">${esc(p.note)}</span>`:''}</div></button>`).join('')}</div>`:''}
  </section>`;
 }
@@ -552,7 +777,8 @@ function painRow(p){
  return `<button class="entry" data-act="editPain" data-v="${p.id}"><div class="badge" style="background:${icol(+p.intensity)}">${p.intensity}</div>
  <div class="body"><span class="t">Douleur · ${esc(p.types.join(', ')||'non précisée')}</span><span class="small muted">${fd(p.date)}${p.start?' · '+p.start:''}${p.duration?' · '+esc(p.duration):''}</span>
  ${p.zones.length?`<div class="chips">${p.zones.map(z=>`<span class="tag v">${esc(ZLABEL[z]||z)}</span>`).join('')}</div>`:''}
- ${ms.length?`<span class="small">${IC.pill.replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px"')} ${ms.map(x=>esc(x.name)+(x.dose?' · '+esc(x.dose):'')+(x.time?' à '+x.time:'')).join(' + ')}${p.reliefLevel?' · soulagement '+esc(p.reliefLevel):''}</span>`:''}</div></button>`}
+ ${(p.alerts||[]).length?`<span class="tag" style="background:var(--danger);color:#fff;align-self:flex-start">Alerte de dose</span>`:''}
+ ${ms.length?`<span class="small">${IC.pill.replace('class="i"','class="i" style="width:14px;height:14px;vertical-align:-2px"')} ${ms.map(x=>esc(pmTxt(x))).join(' + ')}${p.reliefLevel?' · soulagement '+esc(p.reliefLevel):''}</span>`:''}</div></button>`}
 function symRow(s){return `<button class="entry" data-act="editSym" data-v="${s.id}"><div class="badge" style="background:var(--lav-soft);color:var(--violet-strong)">${s.intensity}</div><div class="body"><span class="t">${esc(s.name)}</span><span class="small muted">${fd(s.date)}${s.time?' · '+s.time:''}${s.duration?' · '+esc(s.duration):''}${s.evolution?' · '+esc(s.evolution):''}</span>${s.comment?`<span class="small">${esc(s.comment)}</span>`:''}</div></button>`}
 function subPain(){
  const list=S.pains.slice().sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
@@ -567,16 +793,21 @@ function subSym(){
 function apptRow(a){return `<button class="entry" data-act="editRdv" data-v="${a.id}"><div class="badge" style="background:var(--violet);color:var(--on-violet);flex-direction:column;font-size:15px;line-height:1">${parse(a.date).getDate()}<span style="font-size:10px;font-weight:600">${parse(a.date).toLocaleDateString('fr-FR',{month:'short'})}</span></div><div class="body"><span class="t">${esc(a.pro)}${a.specialty?' · '+esc(a.specialty):''}</span><span class="small muted">${fdl(a.date)}${a.time?' à '+a.time:''}</span>${a.reason?`<span class="small">${esc(a.reason)}</span>`:''}${a.questions?`<span class="tag r" style="align-self:flex-start">${a.questions.split('\n').filter(Boolean).length} question(s) préparée(s)</span>`:''}</div></button>`}
 function subRdv(){
  const t=today();const up=S.appts.filter(a=>a.date>=t).sort((a,b)=>a.date.localeCompare(b.date));const past=S.appts.filter(a=>a.date<t).sort((a,b)=>b.date.localeCompare(a.date));
+ const ss=S.sessions.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));const sUp=ss.filter(x=>x.date>=t).reverse();const sPast=ss.filter(x=>x.date<t);
  return `<button class="btn block" data-act="newRdv">${IC.plus} Ajouter un rendez-vous</button>
- <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">À venir</h2>${up.length?`<div class="list">${up.map(apptRow).join('')}</div>`:'<div class="empty">Aucun rendez-vous à venir.</div>'}</section>
- <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">Passés</h2>${past.length?`<div class="list">${past.map(apptRow).join('')}</div>`:'<div class="empty">Aucun rendez-vous passé.</div>'}</section>`}
+ <button class="btn soft block" data-act="newSess">${IC.plus} Ajouter une séance kiné / médecine douce</button>
+ <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">À venir</h2>${up.length||sUp.length?`<div class="list">${up.map(apptRow).join('')}${sUp.map(sessRow).join('')}</div>`:'<div class="empty">Aucun rendez-vous à venir.</div>'}</section>
+ <section style="display:flex;flex-direction:column;gap:10px"><div class="between"><h2 class="section-title">Séances kiné et médecine douce</h2><button class="btn sm ghost" data-act="pracBook">Mes praticiens</button></div>
+  ${sPast.length?`<div class="list">${sPast.slice(0,8).map(sessRow).join('')}</div><p class="small muted">Historique complet, filtres et récapitulatif pour la mutuelle : onglet Évolution.</p>`:'<div class="empty">Aucune séance passée.</div>'}</section>
+ <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">Rendez-vous passés</h2>${past.length?`<div class="list">${past.map(apptRow).join('')}</div>`:'<div class="empty">Aucun rendez-vous passé.</div>'}</section>`}
+function sessRow(x){const paid=num(x.paid),rb=num(x.secu)+num(x.mut);const todo=x.date<=today()&&x.paid==='';
+ return `<button class="entry" data-act="editSess" data-v="${x.id}"><div class="badge" style="background:var(--ovu);color:var(--fg);flex-direction:column;font-size:15px;line-height:1">${parse(x.date).getDate()}<span style="font-size:10px;font-weight:600">${parse(x.date).toLocaleDateString('fr-FR',{month:'short'})}</span></div><div class="body"><span class="t">${esc(sessPractice(x))}${x.name?' · '+esc(x.name):''}</span><span class="small muted">${fdl(x.date)}${x.time?' à '+x.time:''}${x.city?' · '+esc(x.city):''}</span>${x.motif?`<span class="small">${esc(x.motif)}</span>`:''}${paid?`<span class="small muted">Payé ${eur(paid)} · remboursé ${eur(rb)} · reste ${eur(paid-rb)}</span>`:''}${todo?'<span class="tag r" style="align-self:flex-start">Montants à compléter</span>':''}</div></button>`}
 
 /* ---------- Formulaires : douleur ---------- */
 function painForm(p){
  const isNew=!p;p=p||{date:today(),start:nowTime(),end:'',duration:'',intensity:5,types:[],zones:[],side:'',desc:'',activity:'',impact:'',relief:[],medTaken:false,meds:[],reliefLevel:'',sideEffect:''};
- const sel=new Set(p.zones);
- const sugg=[...new Set([...S.pains.flatMap(x=>(x.meds||[]).map(y=>y.name)),...S.meds.map(m=>m.name)])].filter(Boolean).sort((a,b)=>a.localeCompare(b,'fr'));
- const medRow=(x={})=>`<div class="sub" data-medrow style="padding:12px;gap:8px;background:var(--bg)"><div class="between"><span class="lbl">Médicament</span><button type="button" class="iconbtn" style="width:36px;height:36px" data-rmmed aria-label="Retirer ce médicament">${IC.x}</button></div><input type="text" name="mName" list="medSugg" value="${esc(x.name||'')}" placeholder="Ex. paracétamol, antispasmodique…" aria-label="Nom du médicament"><div class="grid2"><input type="text" name="mDose" value="${esc(x.dose||'')}" placeholder="Quantité prise" aria-label="Quantité prise"><input type="time" name="mTime" value="${x.time||''}" aria-label="Heure de prise"></div></div>`;
+ const sel=new Set(p.zones);const kine=p.kine||{},md=p.md||{};
+ const prL=k=>[...new Set(S.pracs.filter(x=>x.kind===k).map(x=>x.name))].map(n=>`<option value="${esc(n)}">`).join('');
  openSheet(isNew?'Nouvelle douleur':'Modifier la douleur',`<form id="f" novalidate>
   <div class="grid2"><div class="field"><label class="lbl" for="p_date">Date</label><input type="date" id="p_date" name="date" value="${p.date}" required></div><div class="field"><label class="lbl" for="p_start">Heure de début</label><input type="time" id="p_start" name="start" value="${p.start}"></div></div>
   <div class="grid2"><div class="field"><label class="lbl" for="p_end">Heure de fin <span class="hint">(si connue)</span></label><input type="time" id="p_end" name="end" value="${p.end}"></div><div class="field"><label class="lbl" for="p_dur">Durée approximative</label><select id="p_dur" name="duration"><option value="">—</option>${opt(DURATIONS,p.duration)}</select></div></div>
@@ -588,12 +819,19 @@ function painForm(p){
   <div class="field"><label class="lbl" for="p_act">Activité en cours</label><select id="p_act" name="activity"><option value="">—</option>${opt(ACTIVITIES,p.activity)}</select></div>
   <fieldset><legend>Impact sur ma journée</legend>${chips('impact',IMPACTS.map((l,i)=>[String(i),l]),String(p.impact),'radio')}</fieldset>
   <fieldset><legend>Ce qui a semblé soulager</legend>${chips('relief',RELIEFS,p.relief)}</fieldset>
+  <datalist id="pl_kine">${prL('kine')}</datalist><datalist id="pl_md">${prL('md')}</datalist><datalist id="pl_mdt">${MD_TYPES.map(x=>`<option value="${x}">`).join('')}</datalist>
+  <div class="sub" id="kineBox" ${p.relief.includes('Kiné')?'':'hidden'}><span class="lbl">Kiné</span><div class="grid2"><input type="text" name="kName" id="p_kn" list="pl_kine" value="${esc(kine.name||'')}" placeholder="Nom du kiné" aria-label="Nom du kiné"><input type="text" name="kCity" id="p_kc" value="${esc(kine.city||'')}" placeholder="Ville" aria-label="Ville du kiné"></div>
+   <p class="small muted">Une séance est ajoutée dans Rendez-vous à la date de cette douleur. Vous pourrez y noter les montants plus tard.</p></div>
+  <div class="sub" id="mdBox" ${p.relief.includes('Médecine douce')?'':'hidden'}><span class="lbl">Médecine douce</span><input type="text" name="mdType" id="p_mt" list="pl_mdt" value="${esc(md.type||'')}" placeholder="Type : ostéopathie, sophrologie… ou écrivez librement" aria-label="Type de médecine douce">
+   <div class="grid2"><input type="text" name="mdName" id="p_mn" list="pl_md" value="${esc(md.name||'')}" placeholder="Nom du praticien" aria-label="Nom du praticien"><input type="text" name="mdCity" id="p_mc" value="${esc(md.city||'')}" placeholder="Ville" aria-label="Ville du praticien"></div>
+   <p class="small muted">Une séance est ajoutée dans Rendez-vous à la date de cette douleur.</p></div>
   <div class="sub"><label class="check"><input type="checkbox" name="medTaken" id="p_med" ${p.medTaken?'checked':''}> J’ai pris un ou plusieurs médicaments pour cette douleur</label>
    <div id="medBox" ${p.medTaken?'':'hidden'} style="display:flex;flex-direction:column;gap:12px">
-    <p class="small muted">Écrivez librement le nom (antidouleur, autre médicament…). Les noms déjà utilisés sont proposés automatiquement.</p>
-    <datalist id="medSugg">${sugg.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
-    <div id="medRows" style="display:flex;flex-direction:column;gap:10px">${(p.meds&&p.meds.length?p.meds:[{}]).map(medRow).join('')}</div>
-    <button type="button" class="btn soft sm" id="addMedRow">${IC.plus} Ajouter un autre médicament</button>
+    <p class="small muted">Choisissez la famille, puis indiquez le nom, le nombre pris et le dosage. Les antalgiques forts prescrits se notent dans Traitements, puis avec « Mon traitement ».</p>
+    <div class="grid2">${Object.entries(PM_FAMS).map(([k,l])=>`<button type="button" class="btn soft sm" data-addpm="${k}">${IC.plus} ${l}</button>`).join('')}</div>
+    ${pmDatalists()}
+    <div id="medRows" style="display:flex;flex-direction:column;gap:10px">${(p.meds||[]).map(pmRow).join('')}</div>
+    <div id="pmAlert"></div>
     <fieldset><legend>Soulagement ressenti</legend>${chips('reliefLevel',[['total','Total'],['partiel','Partiel'],['absent','Absent']],p.reliefLevel,'radio')}</fieldset>
     <div class="field"><label class="lbl" for="p_se">Effet indésirable constaté <span class="hint">(facultatif)</span></label><input type="text" id="p_se" name="sideEffect" value="${esc(p.sideEffect)}" placeholder="Ex. somnolence, nausée…"></div>
    </div></div>
@@ -601,16 +839,85 @@ function painForm(p){
   <button class="btn block" type="submit">${isNew?'Enregistrer la douleur':'Enregistrer les modifications'}</button>
   ${isNew?'':`<button class="btn danger block" type="button" data-act="delPain" data-v="${p.id}">Supprimer cet enregistrement</button>`}
  </form>`,(F)=>{
-  const nm=F.getAll('mName'),ds=F.getAll('mDose'),tm=F.getAll('mTime');
-  const mlist=nm.map((n,i)=>({name:n.trim(),dose:(ds[i]||'').trim(),time:tm[i]||''})).filter(x=>x.name).map(x=>{const m=S.meds.find(m=>m.name.toLowerCase()===x.name.toLowerCase());return {...x,medId:m?m.id:''}});
-  const rec={id:p.id||uid(),date:F.get('date')||today(),start:F.get('start')||'',end:F.get('end')||'',duration:F.get('duration')||'',intensity:+F.get('intensity'),types:F.getAll('types'),zones:[...sel],side:F.get('side')||'',desc:F.get('desc')||'',activity:F.get('activity')||'',impact:F.get('impact')??'',relief:F.getAll('relief'),medTaken:!!F.get('medTaken')&&mlist.length>0,meds:F.get('medTaken')?mlist:[],reliefLevel:F.get('medTaken')?(F.get('reliefLevel')||''):'',sideEffect:F.get('medTaken')?(F.get('sideEffect')||''):''};
-  upsert('pains',rec);closeSheet();toast(isNew?'Douleur enregistrée':'Modifications enregistrées');render();
+  const mlist=pmRead(F);const took=!!F.get('medTaken')&&mlist.length>0;
+  const rec={id:p.id||uid(),date:F.get('date')||today(),start:F.get('start')||'',end:F.get('end')||'',duration:F.get('duration')||'',intensity:+F.get('intensity'),types:F.getAll('types'),zones:[...sel],side:F.get('side')||'',desc:F.get('desc')||'',activity:F.get('activity')||'',impact:F.get('impact')??'',relief:F.getAll('relief'),medTaken:took,meds:took?mlist:[],reliefLevel:took?(F.get('reliefLevel')||''):'',sideEffect:took?(F.get('sideEffect')||''):''};
+  const kOn=rec.relief.includes('Kiné'),mOn=rec.relief.includes('Médecine douce');
+  rec.kine=kOn?{name:(F.get('kName')||'').trim(),city:(F.get('kCity')||'').trim()}:null;
+  rec.md=mOn?{type:(F.get('mdType')||'').trim(),name:(F.get('mdName')||'').trim(),city:(F.get('mdCity')||'').trim()}:null;
+  const al=took?pmAlertsFor(rec):{danger:[],soft:[]};rec.alerts=[...al.danger,...al.soft];
+  upsert('pains',rec);syncPainSession(rec,'kine',kOn,rec.kine||{});syncPainSession(rec,'md',mOn,rec.md||{});save();
+  closeSheet();toast(isNew?'Douleur enregistrée':'Modifications enregistrées');render();
  },pn=>{bindRange(pn,'intensity');mountBody(pn,sel,p.zones.some(z=>ZONES.dos.find(d=>d[0]===z))&&!p.zones.some(z=>ZONES.face.find(d=>d[0]===z))?'dos':'face');
-  const cb=pn.querySelector('#p_med');cb.addEventListener('change',()=>{pn.querySelector('#medBox').hidden=!cb.checked});
-  const rows=pn.querySelector('#medRows');
-  pn.querySelector('#addMedRow').addEventListener('click',()=>{rows.insertAdjacentHTML('beforeend',medRow());rows.lastElementChild.querySelector('input').focus()});
-  rows.addEventListener('click',e=>{const b=e.target.closest('[data-rmmed]');if(!b)return;const r=b.closest('[data-medrow]');if(rows.children.length>1)r.remove();else r.querySelectorAll('input').forEach(i=>i.value='')})});
+  const cb=pn.querySelector('#p_med');const rows=pn.querySelector('#medRows');
+  const live=()=>{const fr=pn.querySelector('#f');const F=new FormData(fr);const rec={id:p.id||'_new',date:F.get('date')||today(),start:F.get('start')||'',meds:cb.checked?pmRead(F):[]};
+   rows.querySelectorAll('[data-pmrow]').forEach(r=>{const x={fam:r.dataset.fam,name:r.querySelector('[name=pName]').value,n:r.querySelector('[name=pN]').value,mg:r.querySelector('[name=pMg]').value};r.querySelector('[data-total]').innerHTML=pmTotalTxt(x)});
+   pn.querySelector('#pmAlert').innerHTML=rec.meds.length?pmBanner(pmAlertsFor(rec)):''};
+  cb.addEventListener('change',()=>{pn.querySelector('#medBox').hidden=!cb.checked;live()});
+  pn.querySelectorAll('[data-addpm]').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.addpm;const tr=f==='trait'?S.meds.filter(m=>m.status==='en_cours'&&!isAsNeeded(m)):[];
+   rows.insertAdjacentHTML('beforeend',pmRow({fam:f,name:tr.length===1?tr[0].name:'',n:1,mg:'',time:nowTime()}));const r=rows.lastElementChild;pmPrefill(r);r.querySelector('[name=pName]').focus();live()}));
+  rows.addEventListener('click',e=>{const b=e.target.closest('[data-rmmed]');if(!b)return;b.closest('[data-pmrow]').remove();live()});
+  rows.addEventListener('change',e=>{if(e.target.name==='pName')pmPrefill(e.target.closest('[data-pmrow]'));live()});
+  rows.addEventListener('input',()=>{clearTimeout(live._t);live._t=setTimeout(live,200)});
+  pn.querySelector('#p_date').addEventListener('change',live);
+  pn.querySelectorAll('input[name=relief]').forEach(c=>c.addEventListener('change',()=>{const v=new Set([...pn.querySelectorAll('input[name=relief]:checked')].map(x=>x.value));pn.querySelector('#kineBox').hidden=!v.has('Kiné');pn.querySelector('#mdBox').hidden=!v.has('Médecine douce')}));
+  const fill=(nameSel,citySel,kind,typeSel)=>pn.querySelector(nameSel).addEventListener('change',e=>{const pr=S.pracs.find(x=>x.kind===kind&&x.name.toLowerCase()===e.target.value.trim().toLowerCase());if(!pr)return;const c=pn.querySelector(citySel);if(!c.value)c.value=pr.city||'';if(typeSel){const t=pn.querySelector(typeSel);if(!t.value)t.value=pr.type||''}});
+  fill('#p_kn','#p_kc','kine');fill('#p_mn','#p_mc','md','#p_mt');
+  live()});
 }
+/* ---------- Médicaments antidouleur : saisie et alertes ---------- */
+const PM_NOTE='Ces seuils sont des repères généraux pour un adulte. Votre médecin peut vous avoir indiqué une dose différente.';
+function pmDatalists(){return Object.entries(PM_NAMES).map(([f,l])=>`<datalist id="pml_${f}">${l.map(x=>`<option value="${esc(x[0])}">`).join('')}</datalist>`).join('')+`<datalist id="pml_trait">${S.meds.filter(m=>m.status==='en_cours'&&!isAsNeeded(m)).map(m=>`<option value="${esc(m.name)}">`).join('')}</datalist>`}
+const pmLabel=f=>PM_FAMS[f]||'Autre médicament';
+function pmMed(x){return x.fam==='trait'?(x.medId&&medById(x.medId))||S.meds.find(m=>m.name.toLowerCase()===(x.name||'').trim().toLowerCase()):null}
+function pmTotalTxt(x){const n=num(x.n),mg=num(x.mg);let t=n&&mg?`Total : <b>${fmtMg(n*mg)}</b>`:'';
+ const m=pmMed(x);const pm=m?num(m.paraMg):paraComboMg(x.name);if(pm)t+=(t?' · ':'')+`dont <b>${fmtMg((n||1)*pm)}</b> de paracétamol`;return t}
+const fmtMg=mg=>mg>=1000?String(Math.round(mg/100)/10).replace('.',',')+' g':Math.round(mg)+' mg';
+function pmTxt(x){const n=x.n!==''&&x.n!=null?num(x.n):0,mg=num(x.mg);return (x.name||pmLabel(x.fam))+(n&&mg?' · '+String(n).replace('.',',')+' × '+mg+' mg':n?' · '+String(n).replace('.',',')+' prise(s)':x.dose?' · '+x.dose:'')+(x.time?' à '+x.time:'')}
+function pmRow(x){const f=x.fam||'autre';
+ return `<div class="sub pmrow" data-pmrow data-fam="${f}"><div class="between"><span class="lbl">${pmLabel(f)}</span><button type="button" class="iconbtn" style="width:36px;height:36px" data-rmmed aria-label="Retirer ce médicament">${IC.x}</button></div>
+ <input type="hidden" name="pFam" value="${f}"><input type="hidden" name="pDose" value="${esc(x.dose||'')}">
+ <input type="text" name="pName" ${f==='autre'?'':`list="pml_${f}"`} value="${esc(x.name||'')}" placeholder="${f==='trait'?'Nom de mon traitement':'Nom : choisissez ou écrivez'}" aria-label="Nom du médicament">
+ <div class="grid3"><label class="field"><span class="small muted">Nombre pris</span><input type="text" name="pN" inputmode="decimal" value="${x.n??''}" placeholder="Ex. 1"></label><label class="field"><span class="small muted">mg par unité</span><input type="text" name="pMg" inputmode="decimal" value="${x.mg??''}" placeholder="Ex. 400"></label><label class="field"><span class="small muted">Heure</span><input type="time" name="pTime" value="${x.time||''}"></label></div>
+ <span class="small" data-total>${pmTotalTxt(x)}</span>${x.dose&&!num(x.n)?`<span class="small muted">Saisie précédente : ${esc(x.dose)}</span>`:''}</div>`}
+function pmPrefill(r){if(!r)return;const f=r.dataset.fam,name=r.querySelector('[name=pName]').value,mgI=r.querySelector('[name=pMg]');
+ if(f==='trait'){const m=pmMed({fam:f,name});if(m&&!mgI.value){const d=/(\d+(?:[.,]\d+)?)\s*mg/i.exec(m.dosage||'');if(d)mgI.value=d[1]}return}
+ const pc=paraComboMg(name);const l=pmLookup(f,name);if(!mgI.value||mgI.dataset.auto){mgI.value=pc?'':(l.mg||'');mgI.dataset.auto='1'}}
+function pmRead(F){const fam=F.getAll('pFam'),nm=F.getAll('pName'),n=F.getAll('pN'),mg=F.getAll('pMg'),tm=F.getAll('pTime'),ds=F.getAll('pDose');
+ return fam.map((f,i)=>{const x={fam:f,name:(nm[i]||'').trim(),n:n[i]===''?'':num(n[i]),mg:mg[i]===''?'':num(mg[i]),time:tm[i]||''};if(ds[i])x.dose=ds[i];if(f==='trait'){const m=pmMed(x);x.medId=m?m.id:''}return x}).filter(x=>x.name||x.n!=='');}
+const hm=t=>{const[h,m]=(t||'12:00').split(':').map(Number);return ((h||0)*60+(m||0))*60000};
+function pmDosesFromPain(p){const out=[];(p.meds||[]).forEach(x=>{const t=parse(p.date).getTime()+hm(x.time||p.start||'12:00');const n=num(x.n)||1;
+  if(x.fam==='trait'){const m=pmMed(x);if(m&&num(m.paraMg))out.push({t,sub:'paracetamol',mg:n*num(m.paraMg),prod:m.name,hidden:true});return}
+  const cm=paraComboMg(x.name);if(cm){out.push({t,sub:'paracetamol',mg:n*cm,prod:x.name,hidden:true});return}
+  if(x.fam==='ains'||x.fam==='para'||x.fam==='spasmo'){const l=pmLookup(x.fam,x.name);const mg=num(x.mg)||num(l.mg);if(l.sub&&mg)out.push({t,sub:l.sub,mg:n*mg,prod:x.name||pmLabel(x.fam)})}});return out}
+function pmAllDoses(exclId){return [...S.pains.filter(p=>p.id!==exclId).flatMap(pmDosesFromPain),...S.intakes.filter(i=>i.status==='pris').flatMap(i=>{const m=medById(i.medId);return m&&num(m.paraMg)?[{t:parse(i.date).getTime()+hm(i.time),sub:'paracetamol',mg:(num(i.qty)||1)*num(m.paraMg),prod:m.name,hidden:true}]:[]})]}
+const hhmm=t=>{const d=new Date(t);return pad(d.getHours())+' h '+pad(d.getMinutes())};
+// cands : prises avec cur=true pour celles qu'on vérifie. Fenêtres glissantes de 24 h.
+function pmCheck(cands){const W=864e5;const danger=new Set(),soft=new Set();const cur=cands.filter(d=>d.cur);if(!cur.length)return {danger:[],soft:[]};
+ const tot={},ains=new Set(),paraProds=new Set();let hidden=false;
+ cands.slice().sort((a,b)=>a.t-b.t).forEach(s0=>{const w=cands.filter(d=>d.t>=s0.t&&d.t<s0.t+W);if(!w.some(d=>d.cur))return;
+  const sum={};w.forEach(d=>sum[d.sub]=(sum[d.sub]||0)+d.mg);Object.entries(sum).forEach(([k,v])=>tot[k]=Math.max(tot[k]||0,v));
+  const ai=new Set(w.filter(d=>PM_SUB[d.sub]&&PM_SUB[d.sub].fam==='ains').map(d=>d.sub));if(ai.size>1)ai.forEach(a=>ains.add(a));
+  const pp=w.filter(d=>d.sub==='paracetamol');const pr=new Set(pp.map(d=>d.prod.toLowerCase()));if(pr.size>1&&pp.some(d=>d.hidden)){pp.forEach(d=>paraProds.add(d.prod));hidden=true}});
+ Object.entries(tot).forEach(([k,v])=>{const sb=PM_SUB[k];if(!sb)return;
+  if(v>sb.max)danger.add(`Total déclaré sur 24 h : <b>${fmtMg(v)} de ${sb.l}</b>. Cela dépasse la dose maximale habituelle${k==='ibuprofene'?' sans ordonnance':''} chez l’adulte (${fmtMg(sb.max)}).`);
+  else if(k==='paracetamol'&&v>3000)soft.add(`Total déclaré sur 24 h : <b>${fmtMg(v)} de paracétamol</b>. Prudence : la dose maximale peut être plus basse (3 g) pour certaines personnes, par exemple en cas de faible poids ou de problème de foie. Demandez conseil à votre médecin ou pharmacien.`)});
+ Object.entries(PM_SUB).filter(([,sb])=>sb.gap).forEach(([k,sb])=>{const ds=cands.filter(d=>d.sub===k).sort((a,b)=>a.t-b.t);for(let i=1;i<ds.length;i++){const a=ds[i-1],b=ds[i];if((a.cur||b.cur)&&b.t-a.t<sb.gap*36e5){danger.add(`Deux prises de ${sb.l} à moins de ${sb.gap} h d’intervalle (${hhmm(a.t)} et ${hhmm(b.t)}). L’intervalle habituel chez l’adulte est d’au moins ${sb.gap} h.`);break}}});
+ if(ains.size>1)danger.add(`Deux anti-inflammatoires (AINS) différents déclarés sur 24 h : ${[...ains].map(a=>PM_SUB[a].l).join(' et ')}. Ils ne s’associent habituellement pas sans avis médical.`);
+ if(hidden)danger.add(`Plusieurs médicaments contenant du paracétamol déclarés sur 24 h (${[...paraProds].map(esc).join(', ')}). Attention au paracétamol « caché » dans les médicaments associés.`);
+ return {danger:[...danger],soft:[...soft]}}
+function pmAlertsFor(rec){const mine=pmDosesFromPain(rec).map(d=>({...d,cur:true}));if(!mine.length)return {danger:[],soft:[]};const lo=Math.min(...mine.map(d=>d.t))-864e5,hi=Math.max(...mine.map(d=>d.t))+864e5;
+ return pmCheck([...pmAllDoses(rec.id).filter(d=>d.t>lo&&d.t<hi),...mine])}
+function pmBanner(a,title){if(!a.danger.length&&!a.soft.length)return '';
+ return `${a.danger.length?`<div class="alert" role="alert">${title?`<b>${title}</b>`:''}${a.danger.map(m=>`<span>${m}</span>`).join('')}<span><b>Contactez sans attendre un médecin, un pharmacien ou le centre antipoison. En cas de malaise : 15.</b></span></div>`:''}${a.soft.length?`<div class="alert soft">${a.soft.map(m=>`<span>${m}</span>`).join('')}</div>`:''}<p class="small muted" style="margin:6px 0 0">${PM_NOTE}</p>`}
+function homeAlert(){const now=Date.now();const c=pmAllDoses().filter(d=>d.t>now-864e5&&d.t<=now+6e4).map(d=>({...d,cur:true}));const a=pmCheck(c);if(!a.danger.length&&!a.soft.length)return '';
+ return `<section class="card" style="gap:8px">${pmBanner(a,'Rappel · médicaments déclarés ces dernières 24 h')}</section>`}
+function rememberPrac(kind,type,name,city){name=(name||'').trim();if(!name)return '';let p=S.pracs.find(x=>x.kind===kind&&x.name.toLowerCase()===name.toLowerCase());
+ if(!p){p={id:uid(),kind,type:kind==='kine'?'Kinésithérapie':(type||'Médecine douce'),name,city:city||''};S.pracs.push(p)}else{if(city)p.city=city;if(kind==='md'&&type)p.type=type}return p.id}
+function syncPainSession(rec,kind,on,info){const ex=S.sessions.find(x=>x.painId===rec.id&&x.kind===kind);
+ if(!on){if(ex){if(!ex.paid&&!ex.secu&&!ex.mut&&!ex.ressenti)S.sessions=S.sessions.filter(x=>x!==ex);else ex.painId=''}return}
+ const pracId=rememberPrac(kind,info.type,info.name,info.city);
+ const base={date:rec.date,time:rec.start||'',kind,type:kind==='kine'?'Kinésithérapie':(info.type||'Médecine douce'),pracId,name:info.name||'',city:info.city||''};
+ if(ex)Object.assign(ex,base);else S.sessions.push({id:uid(),...base,motif:'Douleur',ressenti:'',paid:'',secu:'',mut:'',painId:rec.id})}
 function upsert(col,rec){const i=S[col].findIndex(x=>x.id===rec.id);if(i>=0)S[col][i]=rec;else S[col].push(rec);save()}
 function del(col,id){S[col]=S[col].filter(x=>x.id!==id);save()}
 
@@ -671,10 +978,12 @@ function dayDetail(d){
  openSheet(cap(fdl(d)),`<div style="display:flex;flex-direction:column;gap:14px">
   ${p?`<div class="tag r" style="align-self:flex-start;font-size:13px">Règles · ${esc(p.flow)}</div>`:''}${sp?`<div class="row"><span class="tag r">Spotting</span><button class="btn sm ghost" data-act="delSpot" data-v="${sp.id}">Retirer</button></div>`:''}
   ${ap.map(apptRow).join('')}${ev.map(x=>`<button class="entry" data-act="editEvent" data-v="${x.id}"><div class="badge" style="background:var(--lav-soft);color:var(--violet)">${IC.cal}</div><div class="body"><span class="t">${esc(x.title)}</span><span class="small muted">${esc(x.type)}</span></div></button>`).join('')}
-  ${pains.map(painRow).join('')}${syms.map(symRow).join('')}${S.meals.filter(x=>x.date===d).map(mealLine).join('')}
+  ${S.sessions.filter(x=>x.date===d).map(sessRow).join('')}
+  ${pains.map(painRow).join('')}${syms.map(symRow).join('')}${dayFoodColor(d)?fpill(dayFoodColor(d),true):''}${S.meals.filter(x=>x.date===d).map(mealLine).join('')}
+  ${actOf(d)?`<button class="entry" data-act="editAct" data-v="${d}" style="padding:10px 12px"><div class="body"><span class="small"><b>Activité physique :</b> ${esc(actTxt(actOf(d)))}</span></div></button>`:''}
   ${meds.length?`<div class="note"><b>Traitements en cours ce jour-là :</b> ${meds.map(m=>esc(m.name+' '+m.dosage)).join(', ')}${takes.length?`<br><b>Prises notées :</b> ${takes.map(t=>esc((medById(t.medId)||{}).name||'?')+' '+t.time+' ('+INTAKE[t.status].toLowerCase()+')').join(', ')}`:''}</div>`:''}
   ${!p&&!sp&&!pains.length&&!syms.length&&!ap.length&&!ev.length?'<p class="muted">Rien d’enregistré ce jour.</p>':''}
-  <div class="grid2"><button class="btn" data-act="newPeriod" data-v="${d}">Début des règles</button><button class="btn soft" data-act="newPain" data-v="${d}">Douleur</button><button class="btn soft" data-act="newSpot" data-v="${d}">Spotting</button><button class="btn soft" data-act="newEvent" data-v="${d}">Événement</button></div>
+  <div class="grid2"><button class="btn" data-act="newPeriod" data-v="${d}">Début des règles</button><button class="btn soft" data-act="newPain" data-v="${d}">Douleur</button><button class="btn soft" data-act="newSpot" data-v="${d}">Spotting</button><button class="btn soft" data-act="newEvent" data-v="${d}">Événement</button><button class="btn soft" data-act="newSess" data-v="${d}">Séance</button><button class="btn soft" data-act="editAct" data-v="${d}">Activité</button></div>
  </div>`);
 }
 
@@ -708,9 +1017,11 @@ function medCard(m){
  <div class="body"><div class="between"><span class="t">${esc(m.name)} ${esc(m.dosage)}</span><span class="pill st-${m.status}">${STATUS[m.status]}</span></div>
  <span class="small muted">${esc(m.posology||m.frequency||'')}</span>
  <span class="small muted">Depuis le ${fds(m.start)}${m.end?' · jusqu’au '+fds(m.end):''}</span>
- ${rep?`<span class="small">Remplacé par <b>${esc(rep.name)}</b></span>`:''}${prev?`<span class="small">A remplacé <b>${esc(prev.name)}</b></span>`:''}</div></button>`}
+ ${rep?`<span class="small">Remplacé par <b>${esc(rep.name)}</b></span>`:''}${prev?`<span class="small">A remplacé <b>${esc(prev.name)}</b></span>`:''}
+ ${m.se&&m.se.has&&m.se.list.length?`<span class="tag r" style="align-self:flex-start">${m.se.list.length} effet${m.se.list.length>1?'s':''} secondaire${m.se.list.length>1?'s':''} déclaré${m.se.list.length>1?'s':''}</span>`:''}</div></button>`}
+const seTxt=x=>x.type+(x.int?' · '+x.int.toLowerCase():'')+(x.start?' · depuis le '+fds(x.start):'')+(x.present?' · toujours présent':x.end?' · disparu le '+fds(x.end):' · disparu')+(x.comment?' · '+x.comment:'');
 function medTimeline(){
- const meds=S.meds.filter(m=>m.start);if(!meds.length)return '';
+ const meds=S.meds.filter(m=>m.start&&!isAsNeeded(m));if(!meds.length)return '';
  const end=today();const start=addDays(end,-180);const span=diff(start,end);
  const x=d=>Math.max(0,Math.min(100,diff(start,d)/span*100));
  const cols=['var(--violet)','var(--i2)','var(--i1)','var(--ok)','var(--warn)'];
@@ -719,7 +1030,7 @@ function medTimeline(){
  <div class="tl-row small muted"><span></span><div class="between"><span>${fds(start)}</span><span>aujourd’hui</span></div></div></div></section>`}
 function viewTraitements(){
  const doses=todayDoses();
- const cur=S.meds.filter(m=>m.status==='en_cours');const old=S.meds.filter(m=>m.status!=='en_cours').sort((a,b)=>(b.end||'').localeCompare(a.end||''));
+ const vis=S.meds.filter(m=>!isAsNeeded(m));const cur=vis.filter(m=>m.status==='en_cours');const old=vis.filter(m=>m.status!=='en_cours').sort((a,b)=>(b.end||'').localeCompare(a.end||''));
  const log=S.intakes.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,8);
  return `<h1 class="section-title" style="font-size:32px">Mes traitements</h1>
  <section class="card"><div class="card-head"><h2>Prises prévues aujourd’hui</h2>${IC.bell}</div>
@@ -728,27 +1039,43 @@ function viewTraitements(){
   <p class="note">Les horaires affichés sont uniquement ceux que vous avez saisis d’après votre prescription. L’application ne conseille jamais de rattraper une prise : en cas de doute, demandez à votre médecin ou pharmacien.</p>
  </section>
  <div class="row"><button class="btn" style="flex:1" data-act="newMed">${IC.plus} Ajouter un médicament</button><button class="btn soft" style="flex:1" data-act="newIntake">Noter une prise</button></div>
+ <p class="note">Les antidouleurs pris ponctuellement (AINS, paracétamol, antispasmodiques) se notent dans le formulaire douleur, avec le nombre pris, le dosage et l’heure.</p>
  <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">En cours</h2>${cur.length?`<div class="list">${cur.map(medCard).join('')}</div>`:'<div class="empty">Aucun traitement en cours.</div>'}</section>
  ${medTimeline()}
  <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">Historique</h2><p class="small muted">Les anciens traitements sont conservés, même arrêtés ou remplacés.</p>${old.length?`<div class="list">${old.map(medCard).join('')}</div>`:'<div class="empty">Aucun ancien traitement.</div>'}</section>
  <section class="card"><h2>Journal des prises</h2>${log.length?`<div class="scroll-x"><table class="cmp"><thead><tr><th>Date</th><th>Médicament</th><th>Quantité</th><th>Statut</th></tr></thead><tbody>${log.map(i=>`<tr data-act="editIntake" data-v="${i.id}" style="cursor:pointer"><td>${fd(i.date)} ${i.time}</td><td>${esc((medById(i.medId)||{}).name||'?')}</td><td>${esc(i.qty)}</td><td><span class="pill ${i.status==='pris'?'st-en_cours':i.status==='oublie'?'st-suspendu':'st-termine'}">${INTAKE[i.status]}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="small muted">Aucune prise notée.</p>'}</section>`;
 }
 function medForm(m){
- const isNew=!m;m=m||{name:'',brand:'',substance:'',dosage:'',form:'Comprimé',posology:'',frequency:'',start:today(),end:'',reason:'',doctor:'',comment:'',status:'en_cours',replacedBy:'',changeReason:'',times:[]};
- const others=S.meds.filter(x=>x.id!==m.id);
+ const isNew=!m;m=m||{name:'',brand:'',substance:'',dosage:'',form:'Comprimé',posology:'',frequency:'',start:today(),end:'',reason:'',doctor:'',comment:'',status:'en_cours',replacedBy:'',changeReason:'',times:[],paraMg:'',se:{has:false,list:[]}};
+ const others=S.meds.filter(x=>x.id!==m.id);const se=m.se||{has:false,list:[]};const seBy=t=>se.list.find(x=>x.type===t);const other=se.list.find(x=>!SE_TYPES.includes(x.type));
+ const seRow=(t,i,x)=>`<div class="sub" style="padding:10px 12px;gap:8px"><label class="check"><input type="checkbox" name="seOn" value="${i}" ${x?'checked':''}> ${i==='x'?'Autre':esc(t)}</label>
+  <div data-sed="${i}" ${x?'':'hidden'} style="display:flex;flex-direction:column;gap:8px">
+  ${i==='x'?`<input type="text" name="seOther" value="${esc(x?x.type:'')}" placeholder="Précisez l’effet" aria-label="Autre effet secondaire">`:''}
+  <label class="field"><span class="small muted">Date de première apparition</span><input type="date" name="seStart_${i}" value="${x?x.start||'':''}"></label>
+  <div><span class="small muted">Intensité</span>${chips('seInt_'+i,SE_INT,x?x.int:'','radio')}</div>
+  ${chips('sePres_'+i,[['1','Toujours présent'],['0','Disparu']],x?(x.present?'1':'0'):'1','radio')}
+  <label class="field" data-seend="${i}" ${x&&!x.present?'':'hidden'}><span class="small muted">Disparu le</span><input type="date" name="seEnd_${i}" value="${x?x.end||'':''}"></label>
+  <input type="text" name="seCom_${i}" value="${esc(x?x.comment||'':'')}" placeholder="Commentaire (facultatif)" aria-label="Commentaire"></div></div>`;
  openSheet(isNew?'Nouveau médicament':'Modifier la fiche',`<form id="f">
  <div class="field"><label class="lbl" for="m_n">Nom du médicament</label><input type="text" id="m_n" name="name" value="${esc(m.name)}" required></div>
  <div class="grid2"><div class="field"><label class="lbl" for="m_b">Nom commercial</label><input type="text" id="m_b" name="brand" value="${esc(m.brand)}"></div><div class="field"><label class="lbl" for="m_s">Substance active</label><input type="text" id="m_s" name="substance" value="${esc(m.substance)}" placeholder="si connue"></div></div>
  <div class="grid2"><div class="field"><label class="lbl" for="m_d">Dosage</label><input type="text" id="m_d" name="dosage" value="${esc(m.dosage)}" placeholder="Ex. 2 mg"></div><div class="field"><label class="lbl" for="m_f">Forme</label><select id="m_f" name="form">${opt(MED_FORMS,m.form)}</select></div></div>
  <div class="field"><label class="lbl" for="m_p">Posologie prescrite <span class="hint">(recopiez votre ordonnance)</span></label><input type="text" id="m_p" name="posology" value="${esc(m.posology)}"></div>
- <div class="field"><label class="lbl" for="m_fr">Fréquence de prise</label><input type="text" id="m_fr" name="frequency" value="${esc(m.frequency)}" list="freqs"><datalist id="freqs">${['Tous les jours','Matin et soir','Si besoin','Une fois par semaine','Une fois par mois','Tous les 3 mois'].map(x=>`<option value="${x}">`).join('')}</datalist></div>
+ <div class="field"><label class="lbl" for="m_fr">Fréquence de prise</label><input type="text" id="m_fr" name="frequency" value="${esc(m.frequency)}" list="freqs"><datalist id="freqs">${['Tous les jours','Matin et soir','Une fois par semaine','Une fois par mois','Tous les 3 mois'].map(x=>`<option value="${x}">`).join('')}</datalist>
+  <span class="small muted">Les antidouleurs pris ponctuellement se notent dans le formulaire douleur.</span></div>
  <div class="field"><label class="lbl" for="m_t">Horaires de rappel <span class="hint">(facultatif, séparés par une virgule)</span></label><input type="text" id="m_t" name="times" value="${esc((m.times||[]).join(', '))}" placeholder="Ex. 08:00, 21:00"></div>
  <div class="grid2"><div class="field"><label class="lbl" for="m_sd">Date de début</label><input type="date" id="m_sd" name="start" value="${m.start}"></div><div class="field"><label class="lbl" for="m_ed">Date de fin</label><input type="date" id="m_ed" name="end" value="${m.end}"></div></div>
- <div class="field"><label class="lbl" for="m_r">Motif de prescription</label><input type="text" id="m_r" name="reason" value="${esc(m.reason)}"></div>
- <div class="field"><label class="lbl" for="m_doc">Médecin prescripteur <span class="hint">(facultatif)</span></label><input type="text" id="m_doc" name="doctor" value="${esc(m.doctor)}"></div>
  <fieldset><legend>Statut</legend>${chips('status',Object.entries(STATUS),m.status,'radio')}</fieldset>
  <div class="sub" id="repBox"><div class="field"><label class="lbl" for="m_rep">Remplacé par</label><select id="m_rep" name="replacedBy"><option value="">—</option>${opt(others.map(o=>[o.id,o.name+' '+o.dosage]),m.replacedBy)}</select></div>
   <div class="field"><label class="lbl" for="m_cr">Raison du changement <span class="hint">(si vous souhaitez l’indiquer)</span></label><input type="text" id="m_cr" name="changeReason" value="${esc(m.changeReason)}"></div></div>
+ <div class="field"><label class="lbl" for="m_r">Motif de prescription</label><input type="text" id="m_r" name="reason" value="${esc(m.reason)}"></div>
+ <div class="field"><label class="lbl" for="m_doc">Médecin prescripteur <span class="hint">(facultatif)</span></label><input type="text" id="m_doc" name="doctor" value="${esc(m.doctor)}"></div>
+ <fieldset><legend>Contient du paracétamol ?</legend>${chips('paraHas',[['1','Oui'],['0','Non']],num(m.paraMg)?'1':'0','radio')}
+  <label class="field" id="paraF" ${num(m.paraMg)?'':'hidden'}><span class="small muted">mg de paracétamol par comprimé</span><input type="text" inputmode="decimal" id="m_pm" name="paraMg" value="${m.paraMg||''}" placeholder="Ex. 325"></label>
+  <span class="small muted">Sert à repérer le paracétamol « caché » dans les médicaments associés (Ixprim, Codoliprane, Lamaline…).</span></fieldset>
+ <fieldset><legend>Effets secondaires</legend>${chips('seHas',[['1','Oui'],['0','Non']],se.has?'1':'0','radio')}
+  <div id="seBox" ${se.has?'':'hidden'} style="display:flex;flex-direction:column;gap:8px"><p class="small muted">Notez les effets que vous avez remarqués pendant ce traitement. Ils sont enregistrés tels que vous les déclarez, sans lien établi avec le médicament.</p>
+  ${SE_TYPES.map((t,i)=>seRow(t,i,seBy(t))).join('')}${seRow('','x',other)}</div></fieldset>
  <div class="field"><label class="lbl" for="m_c">Commentaires</label><textarea id="m_c" name="comment">${esc(m.comment)}</textarea></div>
  <button class="btn block" type="submit">Enregistrer la fiche</button>
  ${isNew?'':`<button class="btn danger block" type="button" data-act="delMed" data-v="${m.id}">Supprimer définitivement</button>`}</form>`,
@@ -756,9 +1083,17 @@ function medForm(m){
   const times=(F.get('times')||'').split(',').map(s=>s.trim()).filter(s=>/^\d{1,2}:\d{2}$/.test(s)).map(s=>s.padStart(5,'0'));
   const st=F.get('status')||'en_cours';const end=F.get('end')||'';
   if(end&&end<F.get('start')){toast('La date de fin doit être après le début');return}
-  upsert('meds',{id:m.id||uid(),name,brand:F.get('brand'),substance:F.get('substance'),dosage:F.get('dosage'),form:F.get('form'),posology:F.get('posology'),frequency:F.get('frequency'),times,start:F.get('start')||today(),end,reason:F.get('reason'),doctor:F.get('doctor'),comment:F.get('comment'),status:st,replacedBy:st==='remplace'?F.get('replacedBy'):'',changeReason:F.get('changeReason')});
+  const seHas=F.get('seHas')==='1';
+  const list=seHas?F.getAll('seOn').map(i=>({type:i==='x'?(F.get('seOther')||'').trim():SE_TYPES[+i],start:F.get('seStart_'+i)||'',int:F.get('seInt_'+i)||'',present:F.get('sePres_'+i)!=='0',end:F.get('sePres_'+i)==='0'?(F.get('seEnd_'+i)||''):'',comment:(F.get('seCom_'+i)||'').trim()})).filter(x=>x.type):[];
+  upsert('meds',{id:m.id||uid(),name,brand:F.get('brand'),substance:F.get('substance'),dosage:F.get('dosage'),form:F.get('form'),posology:F.get('posology'),frequency:F.get('frequency'),times,start:F.get('start')||today(),end,reason:F.get('reason'),doctor:F.get('doctor'),comment:F.get('comment'),status:st,replacedBy:st==='remplace'?F.get('replacedBy'):'',changeReason:F.get('changeReason'),paraMg:F.get('paraHas')==='1'?num(F.get('paraMg'))||'':'',se:{has:seHas&&list.length>0,list}});
   closeSheet();toast('Fiche enregistrée');render()},
- pn=>{const box=pn.querySelector('#repBox');const upd=()=>{const v=(pn.querySelector('input[name=status]:checked')||{}).value;box.hidden=v!=='remplace'};upd();pn.querySelectorAll('input[name=status]').forEach(r=>r.addEventListener('change',upd))});
+ pn=>{const box=pn.querySelector('#repBox');const upd=()=>{const v=(pn.querySelector('input[name=status]:checked')||{}).value;box.hidden=v!=='remplace'};upd();pn.querySelectorAll('input[name=status]').forEach(r=>r.addEventListener('change',upd));
+  const pf=pn.querySelector('#paraF'),pm=pn.querySelector('#m_pm');pn.querySelectorAll('input[name=paraHas]').forEach(r=>r.addEventListener('change',()=>{pf.hidden=pn.querySelector('input[name=paraHas]:checked').value!=='1'}));
+  const auto=()=>{const v=paraComboMg(pn.querySelector('#m_n').value+' '+pn.querySelector('#m_b').value);if(v&&!pm.value){pm.value=v;pn.querySelector('input[name=paraHas][value="1"]').checked=true;pf.hidden=false}};
+  pn.querySelector('#m_n').addEventListener('change',auto);pn.querySelector('#m_b').addEventListener('change',auto);
+  const sb=pn.querySelector('#seBox');pn.querySelectorAll('input[name=seHas]').forEach(r=>r.addEventListener('change',()=>{sb.hidden=pn.querySelector('input[name=seHas]:checked').value!=='1'}));
+  sb.addEventListener('change',e=>{const t=e.target;if(t.name==='seOn')sb.querySelector(`[data-sed="${t.value}"]`).hidden=!t.checked;
+   if(t.name&&t.name.startsWith('sePres_')){const i=t.name.slice(7);sb.querySelector(`[data-seend="${i}"]`).hidden=t.value!=='0'}})});
 }
 function medDetail(id){
  const m=medById(id);if(!m)return;const rep=m.replacedBy&&medById(m.replacedBy);const prev=S.meds.find(x=>x.replacedBy===m.id);
@@ -769,6 +1104,7 @@ function medDetail(id){
  <div class="row"><span class="pill st-${m.status}">${STATUS[m.status]}</span><span class="small muted">${esc(m.form)} · ${esc(m.dosage)}</span></div>
  <dl class="kv"><dt>Nom commercial</dt><dd>${esc(m.brand)||'—'}</dd><dt>Substance active</dt><dd>${esc(m.substance)||'—'}</dd><dt>Posologie prescrite</dt><dd>${esc(m.posology)||'—'}</dd><dt>Fréquence</dt><dd>${esc(m.frequency)||'—'}</dd><dt>Rappels</dt><dd>${(m.times||[]).join(', ')||'aucun'}</dd><dt>Période</dt><dd>${fds(m.start)} → ${m.end?fds(m.end):'en cours'}</dd><dt>Motif</dt><dd>${esc(m.reason)||'—'}</dd><dt>Prescripteur</dt><dd>${esc(m.doctor)||'—'}</dd>
  ${rep?`<dt>Remplacé par</dt><dd>${esc(rep.name)} (depuis le ${fds(rep.start)})</dd>`:''}${prev?`<dt>A remplacé</dt><dd>${esc(prev.name)}</dd>`:''}${m.changeReason?`<dt>Raison du changement</dt><dd>${esc(m.changeReason)}</dd>`:''}${m.comment?`<dt>Commentaires</dt><dd>${esc(m.comment)}</dd>`:''}</dl>
+ ${m.se&&m.se.has&&m.se.list.length?`<div class="card" style="box-shadow:none"><h2>Effets secondaires déclarés</h2><ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">${m.se.list.map(x=>`<li>${esc(seTxt(x))}</li>`).join('')}</ul><p class="small muted">Effets notés par vous pendant ce traitement, sans lien établi avec le médicament.</p></div>`:''}
  ${ik.length?`<div class="card" style="box-shadow:none"><h2>Prises notées</h2><div class="kpis"><div class="kpi"><b>${cnt('pris')}</b><span>pris</span></div><div class="kpi"><b>${cnt('oublie')+cnt('non_pris')}</b><span>oubliés ou non pris</span></div></div></div>`:''}
  <div class="card" style="box-shadow:none"><h2>Épisodes douloureux associés</h2>${linked.length?`<p class="small muted">${linked.length} épisode(s) où ce médicament a été noté. Soulagement déclaré : total ${rl.total}, partiel ${rl.partiel}, absent ${rl.absent}.</p><div class="list">${linked.slice(0,5).map(painRow).join('')}</div>`:'<p class="small muted">Aucun épisode lié pour l’instant.</p>'}</div>
  <div class="grid2"><button class="btn" data-act="editMed" data-v="${m.id}">Modifier</button><button class="btn soft" data-act="newIntake" data-v="${m.id}">Noter une prise</button></div></div>`);
@@ -823,15 +1159,15 @@ function compareMeds(a,b){
 /* ---------- Vue : Évolution ---------- */
 function viewEvolution(){
  const to=today();const from=addDays(to,-(ui.range-1));const s=stats(from,to);const mo=monthly(from,to);
- const ms=S.meds;if(!ui.cmpA&&ms.length){const r=ms.find(m=>m.status==='remplace');ui.cmpA=r?r.id:ms[0].id;ui.cmpB=r&&r.replacedBy?r.replacedBy:(ms[1]||ms[0]).id}
+ const ms=S.meds.filter(m=>!isAsNeeded(m));if(ui.cmpA&&!ms.some(m=>m.id===ui.cmpA))ui.cmpA=null;if(!ui.cmpA&&ms.length){const r=ms.find(m=>m.status==='remplace');ui.cmpA=r?r.id:ms[0].id;ui.cmpB=r&&r.replacedBy?r.replacedBy:(ms[1]||ms[0]).id}
  const cmp=ms.length?compareMeds(ui.cmpA,ui.cmpB):[];
  const firstData=S.pains.length?S.pains.map(p=>p.date).sort()[0]:null;
  return `<h1 class="section-title" style="font-size:32px">Mon évolution</h1>
  <div class="seg">${[[30,'30 jours'],[90,'3 mois'],[180,'6 mois']].map(([v,l])=>`<button data-act="range" data-v="${v}" aria-pressed="${ui.range===v}">${l}</button>`).join('')}</div>
  <section class="kpis"><div class="kpi"><b>${s.daysPain}<span class="small muted"> / ${s.days}</span></b><span>jours avec douleur</span></div><div class="kpi"><b>${s.avg!=null?s.avg.toFixed(1):'–'}</b><span>intensité moyenne déclarée</span></div><div class="kpi"><b>${s.ps.length}</b><span>épisodes notés</span></div><div class="kpi"><b>${s.max??'–'}</b><span>intensité maximale</span></div></section>
  <section class="card"><h2>Intensité des douleurs <span class="hint">· maximum par jour</span></h2>${painChart(from,to)}<div class="legend"><span><i class="sw" style="background:var(--rose);opacity:.6"></i>Règles</span><span><i class="sw" style="background:var(--i1)"></i>0–3</span><span><i class="sw" style="background:var(--i2)"></i>4–6</span><span><i class="sw" style="background:var(--i3)"></i>7–10</span></div></section>
- <section class="card"><h2>Frise combinée</h2><p class="small muted">Douleurs, alimentation, traitements, compléments et poids sur la même période. Zones rosées : règles.</p>${comboTimeline(from,to)}
-  <div class="legend"><span><i class="sw" style="background:var(--i2)"></i>Aliments à surveiller</span><span><i class="sw" style="background:var(--ok)"></i>Anti-inflammatoires</span><span><i class="sw" style="background:var(--i3)"></i>Réactions après repas</span><span><i class="sw" style="background:var(--violet)"></i>Traitement</span><span><i class="sw" style="background:var(--lav)"></i>Complément</span></div></section>
+ <section class="card"><h2>Frise combinée</h2><p class="small muted">Douleurs, alimentation, activité physique, traitements, compléments et poids sur la même période. Zones rosées : règles.</p>${comboTimeline(from,to)}
+  <div class="legend"><span><i class="sw" style="background:var(--i2)"></i>Aliments à surveiller</span><span><i class="sw" style="background:var(--ok)"></i>Anti-inflammatoires</span><span><i class="sw" style="background:var(--i3)"></i>Réactions après repas</span><span><i class="sw" style="background:var(--ovu-strong)"></i>Activité physique</span><span><i class="sw" style="background:var(--violet)"></i>Traitement</span><span><i class="sw" style="background:var(--lav)"></i>Complément</span></div></section>
  <section class="card"><h2>Cycle par cycle</h2><p class="small muted">Ce qui a été noté pendant chaque cycle, puis les douleurs déclarées aux règles suivantes.</p><div class="list">${cycleCards(cycleReport().slice(0,4))}</div>
   <p class="note">Ces chiffres décrivent uniquement vos saisies. Ils ne montrent pas qu’un aliment, un complément ou un traitement est responsable d’une évolution : le stress, le sommeil, le cycle et d’autres facteurs jouent aussi. Parlez-en avec votre médecin ou diététicien.</p></section>
  <section class="card"><h2>Jours douloureux par semaine</h2>${weeklyChart(from,to)}</section>
@@ -845,9 +1181,11 @@ function viewEvolution(){
    <tr><td>Jours avec douleur</td>${cmp.map(c=>`<td class="num">${c.daysPain} / ${c.days}<br><span class="small muted">${c.days?Math.round(c.daysPain/c.days*100):0} %</span></td>`).join('')}</tr>
    <tr><td>Épisodes notés</td>${cmp.map(c=>`<td class="num">${c.n}</td>`).join('')}</tr>
    <tr><td>Intensité moyenne</td>${cmp.map(c=>`<td class="num">${c.avg!=null?c.avg.toFixed(1):'–'}</td>`).join('')}</tr>
+   <tr><td>Effets secondaires déclarés</td>${cmp.map(c=>`<td class="small wrap">${c.m.se&&c.m.se.has&&c.m.se.list.length?c.m.se.list.map(x=>esc(x.type)).join(', '):'—'}</td>`).join('')}</tr>
   </tbody></table></div>
   ${firstData&&cmp.some(c=>c.from<firstData)?`<p class="small muted">Une partie de ces périodes précède votre premier enregistrement (${fds(firstData)}) : les chiffres ne portent que sur les jours où des données existent.</p>`:''}
   <p class="note">Ces chiffres décrivent ce que vous avez noté pendant chaque période. Ils ne montrent pas qu’un traitement est à l’origine d’une amélioration ou d’une aggravation : d’autres facteurs peuvent jouer. Parlez-en avec votre médecin.</p></section>`:''}
+ ${sessCard()}
  <section class="card today"><div class="card-head"><h2>Mon bilan médical</h2>${IC.doc}</div><p class="small">Préparez un document à montrer à votre professionnel de santé : vous choisissez la période et ce que vous partagez.</p><button class="btn" data-act="openBilan">Préparer mon bilan</button></section>
  <p class="note">Observations déclaratives : elles reposent uniquement sur vos saisies et ne constituent pas une analyse médicale.</p>`;
 }
@@ -869,7 +1207,7 @@ function showReport(from,to,sec,questions){
  const changes=S.meds.filter(m=>(m.end&&m.end>=from&&m.end<=to)||(m.start>=from&&m.start<=to));
  const cur=S.meds.filter(m=>m.status==='en_cours');
  const linked=s.ps.filter(p=>(p.meds||[]).length);const usedC={};linked.forEach(p=>p.meds.forEach(x=>{usedC[x.name]=(usedC[x.name]||0)+1}));const rl={total:0,partiel:0,absent:0};linked.forEach(p=>{if(rl[p.reliefLevel]!=null)rl[p.reliefLevel]++});
- const se=s.ps.filter(p=>p.sideEffect);
+ const se=s.ps.filter(p=>p.sideEffect);const alertsP=s.ps.filter(p=>(p.alerts||[]).length).sort((a,b)=>a.date.localeCompare(b.date));const seMeds=meds.filter(m=>m.se&&m.se.has&&m.se.list.length);
  const per=S.periods.filter(p=>p.start>=from&&p.start<=to);
  const ev=[...S.appts.filter(a=>a.date>=from&&a.date<=to).map(a=>[a.date,'Rendez-vous : '+a.pro+(a.specialty?' ('+a.specialty+')':'')]),...S.events.filter(e=>e.date>=from&&e.date<=to).map(e=>[e.date,e.type+' : '+e.title]),...changes.map(m=>[m.start>=from?m.start:m.end,(m.start>=from&&m.start<=to?'Début : ':'Fin : ')+m.name])].sort((a,b)=>a[0].localeCompare(b[0]));
  const qs=questions.split('\n').map(x=>x.trim()).filter(Boolean);
@@ -879,17 +1217,19 @@ function showReport(from,to,sec,questions){
  let html='';
  if(sec.has('synth')) html+=`<article class="paper">${head}<h1>Synthèse pour le professionnel de santé</h1><p class="meta">${prenom?'Patiente : '+esc(prenom)+' · ':''}Période du ${fds(from)} au ${fds(to)} · établi le ${fds(today())}</p>
   <div class="synth"><div><b>${s.daysPain} / ${s.days}</b>jours avec douleur</div><div><b>${s.avg!=null?s.avg.toFixed(1):'–'} / 10</b>intensité moyenne</div><div><b>${s.max??'–'} / 10</b>intensité maximale</div><div><b>${s.ps.length}</b>épisodes notés</div></div>
+  ${alertsP.length?`<h2>Alertes de dose déclarées</h2><ul>${alertsP.map(p=>`<li>${fds(p.date)} : ${p.alerts.map(a=>a.replace(/<[^>]+>/g,'')).join(' ')}</li>`).join('')}</ul>`:''}
   <h2>Traitements en cours</h2>${cur.length?`<ul>${cur.map(m=>`<li><b>${esc(m.name)} ${esc(m.dosage)}</b> · ${esc(m.posology)} · depuis le ${fds(m.start)}</li>`).join('')}</ul>`:'<p>Aucun.</p>'}
+  ${seMeds.length?`<h2>Effets secondaires déclarés</h2><ul>${seMeds.map(m=>`<li><b>${esc(m.name)}</b> : ${m.se.list.map(x=>esc(seTxt(x))).join(' ; ')}</li>`).join('')}</ul>`:''}
   ${changes.length?`<h2>Changements sur la période</h2><ul>${changes.map(m=>`<li>${esc(m.name)} : ${m.start>=from&&m.start<=to?'début le '+fds(m.start):''}${m.end&&m.end>=from&&m.end<=to?(m.start>=from&&m.start<=to?', ':'')+'fin le '+fds(m.end):''}${m.replacedBy&&medById(m.replacedBy)?' · remplacé par '+esc(medById(m.replacedBy).name):''}${m.changeReason?' · '+esc(m.changeReason):''}</li>`).join('')}</ul>`:''}
   <h2>Points principaux déclarés</h2><ul>${s.zones.length?`<li>Localisations les plus fréquentes : ${s.zones.slice(0,3).map(z=>esc(z[0])+' ('+z[1]+')').join(', ')}</li>`:''}${s.syms.length?`<li>Symptômes les plus fréquents : ${s.syms.slice(0,3).map(z=>esc(z[0])+' ('+z[1]+')').join(', ')}</li>`:''}${per.length?`<li>${per.length} début(s) de règles sur la période</li>`:''}</ul>
   ${qs.length&&sec.has('questions')?`<h2>Questions de la patiente</h2><ul>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`:''}${disc}</article>`;
  let det='';
- if(sec.has('pain')) det+=`<h2>Résumé des douleurs</h2><div class="scroll-x"><table><thead><tr><th>Date</th><th>Int.</th><th>Type</th><th>Localisation</th><th>Impact</th><th>Médicament</th></tr></thead><tbody>${s.ps.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(p=>`<tr><td>${fds(p.date)}</td><td>${p.intensity}</td><td>${esc(p.types.join(', '))}</td><td>${esc(p.zones.map(z=>ZLABEL[z]).join(', '))}</td><td>${p.impact!==''?IMPACTS[p.impact]:''}</td><td>${(p.meds||[]).length?esc(p.meds.map(x=>x.name+(x.time?' '+x.time:'')).join(' + '))+(p.reliefLevel?' ('+p.reliefLevel+')':''):''}</td></tr>`).join('')}</tbody></table></div>${s.ps.length>30?`<p class="meta">30 épisodes les plus récents sur ${s.ps.length}.</p>`:''}`;
+ if(sec.has('pain')) det+=`<h2>Résumé des douleurs</h2><div class="scroll-x"><table><thead><tr><th>Date</th><th>Int.</th><th>Type</th><th>Localisation</th><th>Impact</th><th>Médicament</th></tr></thead><tbody>${s.ps.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(p=>`<tr><td>${fds(p.date)}</td><td>${p.intensity}</td><td>${esc(p.types.join(', '))}</td><td>${esc(p.zones.map(z=>ZLABEL[z]).join(', '))}</td><td>${p.impact!==''?IMPACTS[p.impact]:''}</td><td>${(p.meds||[]).length?esc(p.meds.map(pmTxt).join(' + '))+(p.reliefLevel?' ('+p.reliefLevel+')':''):''}</td></tr>`).join('')}</tbody></table></div>${s.ps.length>30?`<p class="meta">30 épisodes les plus récents sur ${s.ps.length}.</p>`:''}`;
  if(sec.has('chart')) det+=`<h2>Intensité maximale par jour</h2>${painChart(from,to,{print:true})}<p class="meta">Zones rosées : règles déclarées.</p>`;
  if(sec.has('zones')) det+=`<h2>Localisations</h2>${s.zones.length?`<table><tbody>${s.zones.map(z=>`<tr><td>${esc(z[0])}</td><td>${z[1]} épisode(s)</td></tr>`).join('')}</tbody></table>`:'<p>Aucune.</p>'}`;
  if(sec.has('syms')) det+=`<h2>Symptômes</h2>${s.syms.length?`<table><tbody>${s.syms.map(z=>`<tr><td>${esc(z[0])}</td><td>${z[1]} fois</td></tr>`).join('')}</tbody></table>`:'<p>Aucun.</p>'}`;
- if(sec.has('meds')) det+=`<h2>Médicaments sur la période</h2><div class="scroll-x"><table><thead><tr><th>Médicament</th><th>Posologie déclarée</th><th>Période</th><th>Statut</th></tr></thead><tbody>${meds.map(m=>`<tr><td>${esc(m.name)} ${esc(m.dosage)}${m.substance?'<br><span class="meta">'+esc(m.substance)+'</span>':''}</td><td>${esc(m.posology)}</td><td>${fds(m.start)} → ${m.end?fds(m.end):'en cours'}</td><td>${STATUS[m.status]}${m.replacedBy&&medById(m.replacedBy)?' par '+esc(medById(m.replacedBy).name):''}</td></tr>`).join('')}</tbody></table></div>`;
- if(sec.has('effects')) det+=`<h2>Effets ressentis (déclarés)</h2><p>Médicament(s) pris lors de ${linked.length} épisode(s) douloureux${Object.keys(usedC).length?' : '+Object.entries(usedC).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' ('+v+' fois)').join(', '):''}. Soulagement déclaré : total ${rl.total}, partiel ${rl.partiel}, absent ${rl.absent}.</p>${se.length?`<ul>${se.map(p=>`<li>${fds(p.date)} : ${esc(p.sideEffect)}</li>`).join('')}</ul>`:'<p class="meta">Aucun effet indésirable noté.</p>'}`;
+ if(sec.has('meds')) det+=`<h2>Médicaments sur la période</h2><div class="scroll-x"><table><thead><tr><th>Médicament</th><th>Posologie déclarée</th><th>Période</th><th>Statut</th></tr></thead><tbody>${meds.map(m=>`<tr><td>${esc(m.name)} ${esc(m.dosage)}${m.substance?'<br><span class="meta">'+esc(m.substance)+'</span>':''}</td><td>${esc(m.posology)}</td><td>${fds(m.start)} → ${m.end?fds(m.end):'en cours'}</td><td>${STATUS[m.status]}${m.replacedBy&&medById(m.replacedBy)?' par '+esc(medById(m.replacedBy).name):''}</td></tr>`).join('')}</tbody></table></div>${seMeds.length?`<p><b>Effets secondaires déclarés</b> (notés par la patiente, sans lien établi avec le traitement)</p><ul>${seMeds.map(m=>`<li><b>${esc(m.name)}</b> : ${m.se.list.map(x=>esc(seTxt(x))).join(' ; ')}</li>`).join('')}</ul>`:''}`;
+ if(sec.has('effects')) det+=`<h2>Effets ressentis (déclarés)</h2><p>Médicament(s) pris lors de ${linked.length} épisode(s) douloureux${Object.keys(usedC).length?' : '+Object.entries(usedC).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' ('+v+' fois)').join(', '):''}. Soulagement déclaré : total ${rl.total}, partiel ${rl.partiel}, absent ${rl.absent}.</p>${se.length?`<ul>${se.map(p=>`<li>${fds(p.date)} : ${esc(p.sideEffect)}</li>`).join('')}</ul>`:'<p class="meta">Aucun effet indésirable noté.</p>'}${alertsP.length?`<p><b>Alertes de dose</b> (calculées à partir des quantités déclarées, seuils généraux pour un adulte)</p><ul>${alertsP.map(p=>`<li>${fds(p.date)} : ${p.alerts.map(a=>a.replace(/<[^>]+>/g,'')).join(' ')}</li>`).join('')}</ul>`:''}`;
  if(sec.has('food')){const cy=cycleReport().filter(c=>c.e>=from&&c.s<=to);const sp=S.supps.filter(x=>x.start<=to&&(!x.end||x.end>=from));const ws=S.weights.filter(w=>w.date>=from&&w.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
   det+=`<h2>Alimentation, compléments et poids</h2>${comboTimeline(from,to,{print:true})}
   <p><b>Compléments :</b> ${sp.length?sp.map(x=>esc(x.name+' '+x.dosage)+' ('+fds(x.start)+' → '+(x.end?fds(x.end):'en cours')+')').join(' ; '):'aucun'}</p>
@@ -898,6 +1238,9 @@ function showReport(from,to,sec,questions){
  if(sec.has('dates')) det+=`<h2>Dates importantes</h2>${ev.length||per.length?`<ul>${per.map(p=>`<li>${fds(p.start)} : début des règles (${esc(p.flow)})</li>`).join('')}${ev.map(e=>`<li>${fds(e[0])} : ${esc(e[1])}</li>`).join('')}</ul>`:'<p>Aucune.</p>'}`;
  if(sec.has('questions')&&qs.length&&!sec.has('synth')) det+=`<h2>Questions à poser</h2><ul>${qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`;
  if(det) html+=`<article class="paper">${head}<h1>Bilan détaillé</h1><p class="meta">Période du ${fds(from)} au ${fds(to)}</p>${det}${disc}</article>`;
+ openReport(html);
+}
+function openReport(html){
  const r=$('#report');
  r.innerHTML=`<div class="report-bar"><button class="btn soft" data-act="closeReport">${IC.left} Retour</button><span class="small muted" style="flex:1;min-width:180px">Aperçu du document. Dans la version installée, un bouton créera le fichier PDF à imprimer ou partager.</span></div>${html||'<div class="paper"><p>Aucune section choisie.</p></div>'}`;
  r.hidden=false;r.scrollTop=0;document.body.style.overflow='hidden';
@@ -905,26 +1248,35 @@ function showReport(from,to,sec,questions){
 
 /* ---------- Vue : Mon espace ---------- */
 function viewEspace(){
- const n={p:S.pains.length,s:S.symptoms.length,m:S.meds.length,i:S.intakes.length};
+ const n={p:S.pains.length,s:S.symptoms.length,m:S.meds.length,i:S.intakes.length};S.settings=S.settings||{estPer:true,estOvu:true};
  return `<h1 class="section-title" style="font-size:32px">Mon espace</h1>
  <section class="card"><h2>Informations personnelles</h2><form id="profile"><div class="field"><label class="lbl" for="pr_n">Prénom <span class="hint">(facultatif, pour l’accueil)</span></label><input type="text" id="pr_n" name="prenom" value="${esc(S.profile.prenom)}"></div><button class="btn sm" type="submit">Enregistrer</button></form>
  <p class="small muted">Seules les informations utiles au suivi sont demandées. Aucun nom de famille, aucune adresse, aucun compte.</p></section>
  <section class="card"><h2>Apparence</h2><div class="seg">${[['system','Automatique'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button data-act="theme" data-v="${k}" aria-pressed="${S.theme===k}">${l}</button>`).join('')}</div></section>
+ <section class="card"><h2>Estimations du cycle</h2>
+  <label class="check"><input type="checkbox" data-est="estPer" ${S.settings.estPer!==false?'checked':''}> Afficher les règles estimées</label>
+  <label class="check"><input type="checkbox" data-est="estOvu" ${S.settings.estOvu!==false?'checked':''}> Afficher l’ovulation estimée</label>
+  <p class="note">${EST_NOTE}</p></section>
  <section class="card"><h2>Notifications</h2><p class="small">Les rappels de prise utilisent uniquement les horaires que vous avez saisis dans chaque fiche médicament.</p><p class="note">Dans cet aperçu, les rappels s’affichent dans « Prises prévues aujourd’hui ». Les notifications du téléphone arriveront avec la version installée.</p></section>
  <section class="card"><h2>Mes données</h2><p class="small muted">${n.p} douleurs · ${n.s} symptômes · ${n.m} médicaments · ${n.i} prises</p>
   <div class="row"><button class="btn soft sm" data-act="soon">Exporter</button><button class="btn soft sm" data-act="soon">Sauvegarder</button><button class="btn soft sm" data-act="soon">Restaurer</button></div>
   <div class="row"><button class="btn ghost sm" data-act="reloadDemo">Recharger les données d’exemple</button><button class="btn danger sm" data-act="wipe">Effacer toutes mes données</button></div></section>
  <section class="card"><h2>${IC.shield} Confidentialité</h2><ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px"><li>Vos données restent sur cet appareil. Aucune n’est envoyée à un serveur.</li><li>Aucune publicité, aucun traceur, aucune revente de données.</li><li>Aucune donnée n’est transmise à un service d’intelligence artificielle.</li><li>Vous seule décidez de partager votre bilan.</li></ul></section>
  <section class="card"><h2>Limites de l’application</h2><p class="small">ENDO’MOI vous aide à noter et organiser vos observations. Elle ne pose aucun diagnostic, ne recommande aucune dose, aucun arrêt ni aucune reprise de traitement, et ses statistiques ne sont pas des conclusions médicales. En cas d’urgence, appelez le 15 ou le 112.</p></section>
- <p class="small muted" style="text-align:center">ENDO’MOI · aperçu version 0.2</p>`;
+ <p class="small muted" style="text-align:center">ENDO’MOI · aperçu version 0.3</p>`;
 }
 
 /* ---------- Alimentation : écrans ---------- */
 const fcol=k=>k==='anti'?'var(--ok)':'var(--i2)';
-const catKind=n=>(S.foodCats.find(c=>c.n===n)||{}).k||'surv';
+const catKind=n=>(S.foodCats.find(c=>c.n===n)||{}).k||(S.foodCustom||{})[n]||'surv';
+const fpill=(c,day)=>c?`<span class="fpill"><i style="background:${FOOD_COL[c].c}"></i>${day?FOOD_COL[c].d:FOOD_COL[c].l}</span>`:'';
+function dayFoodColor(d){let a=0,v=0;S.meals.forEach(m=>{if(m.date!==d)return;(m.cats||[]).forEach(c=>catKind(c)==='anti'?a++:v++)});return a+v?foodColorOf([...Array(a).fill({kind:'anti'}),...Array(v).fill({kind:'surv'})]):null}
+const actOf=d=>(S.activities||[]).find(a=>a.date===d);
+const durTxt=m=>(ACT_DUR.find(x=>x[0]===m)||[0,m+' min'])[1];
+const actTxt=a=>!a?'':!a.yes?'Pas d’activité physique':ACT_FAMS.filter(([k])=>a.fams[k]).map(([k,l])=>l+' '+durTxt(a.fams[k])).join(' · ');
 const kgs=v=>String(v).replace('.',',');
 function todaySupps(){const t=today();const out=[];S.supps.filter(s=>s.status==='en_cours'&&medActiveOn(s,t)).forEach(s=>{const ts=s.times&&s.times.length?s.times:[''];ts.forEach(time=>out.push({s,time,intake:S.suppIntakes.find(i=>i.suppId===s.id&&i.date===t&&i.time===time)}))});return out.sort((a,b)=>a.time.localeCompare(b.time))}
-function mealLine(m){return `<button class="entry" data-act="editMeal" data-v="${m.id}" style="padding:10px 12px"><div class="body"><span class="t small">${esc(m.meal)}</span>${m.cats.length?`<div class="chips">${m.cats.map(c=>`<span class="tag"><i class="fdot" style="background:${fcol(catKind(c))}"></i>${esc(c)}</span>`).join('')}</div>`:''}${m.text?`<span class="small muted">${esc(m.text)}</span>`:''}${m.reactions.length?`<span class="small" style="color:var(--i3);font-weight:600">Réaction : ${esc(m.reactions.join(', '))}${m.reactionNote?' · '+esc(m.reactionNote):''}</span>`:''}</div></button>`}
+function mealLine(m){return `<button class="entry" data-act="editMeal" data-v="${m.id}" style="padding:10px 12px"><div class="body"><span class="t small">${esc(m.meal)}</span>${fpill(m.color)}${m.text?`<span class="small">${esc(m.text)}</span>`:''}${m.cats.length?`<div class="chips">${m.cats.map(c=>`<span class="tag"><i class="fdot" style="background:${fcol(catKind(c))}"></i>${esc(c)}</span>`).join('')}</div>`:''}${m.reactions.length?`<span class="small" style="color:var(--i3);font-weight:600">Réaction : ${esc(m.reactions.join(', '))}${m.reactionNote?' · '+esc(m.reactionNote):''}</span>`:''}</div></button>`}
 function weightSpark(ws){if(ws.length<2)return '';const W=360,H=70,P=8;const xs=ws.map(w=>parse(w.date).getTime());const x0=Math.min(...xs),x1=Math.max(...xs);const ks=ws.map(w=>w.kg);let lo=Math.min(...ks),hi=Math.max(...ks);if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
  const X=t=>P+(W-2*P)*(t-x0)/((x1-x0)||1),Y=k=>P+(H-2*P)*(1-(k-lo)/(hi-lo));const pts=ws.map((w,i)=>[X(xs[i]).toFixed(1),Y(w.kg).toFixed(1)]);
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution du poids"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--violet)" stroke-width="2" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="var(--violet)"/>`).join('')}</svg>`}
@@ -932,11 +1284,14 @@ function subFood(){
  const t=today();const tm=S.meals.filter(m=>m.date===t);const sd=todaySupps();
  const all=[...S.supps.filter(s=>s.status==='en_cours'),...S.supps.filter(s=>s.status!=='en_cours')];
  const ws=S.weights.slice().sort((a,b)=>a.date.localeCompare(b.date));const lw=ws[ws.length-1];
- const days=[];for(let i=1;i<=6;i++){const d=addDays(t,-i);const ms=S.meals.filter(m=>m.date===d);if(ms.length)days.push([d,ms])}
+ const days=[];for(let i=1;i<=6;i++){const d=addDays(t,-i);const ms=S.meals.filter(m=>m.date===d);if(ms.length||actOf(d))days.push([d,ms])}
+ const at=actOf(t);
  return `<div class="row"><button class="btn" style="flex:1" data-act="newMeal">${IC.plus} Noter un repas</button><button class="btn ghost" data-act="memo">Fiche mémo</button></div>
- <section class="card"><div class="card-head"><h2>Aujourd’hui</h2><button class="btn sm soft" data-act="manageFood">Mes catégories</button></div>
+ <section class="card"><div class="card-head"><h2>Aujourd’hui</h2><button class="btn sm soft" data-act="manageFood">Mes aliments</button></div>
+  ${dayFoodColor(t)?fpill(dayFoodColor(t),true):''}
   ${MEALS.map(meal=>{const ms=tm.filter(m=>m.meal===meal);return ms.length?ms.map(mealLine).join(''):`<button class="entry" data-act="newMeal" data-meal="${meal}" style="padding:10px 12px;border-style:dashed"><div class="body"><span class="t small">${meal}</span><span class="small muted">+ Ajouter</span></div></button>`}).join('')}
-  <div class="legend"><span><i class="fdot" style="background:var(--i2)"></i>À surveiller</span><span><i class="fdot" style="background:var(--ok)"></i>Plutôt anti-inflammatoire</span></div>
+  <div class="legend"><span><i class="fdot" style="background:var(--ok)"></i>Riche en anti-inflammatoires</span><span><i class="fdot" style="background:var(--warn)"></i>Mixte</span><span><i class="fdot" style="background:var(--danger)"></i>Peu d’anti-inflammatoires</span></div>
+  <p class="small muted">La couleur compare les aliments plutôt anti-inflammatoires et ceux à surveiller. Les aliments neutres ne comptent pas.</p>
  </section>
  <section class="card"><h2>Compléments du jour</h2>
   ${sd.length?sd.map(d=>`<div class="dose"><div><b>${d.time||'Aujourd’hui'}</b> · ${esc(d.s.name)} ${esc(d.s.dosage)}</div><div class="acts" role="group" aria-label="Statut de la prise">${['pris','non_pris','oublie'].map(st=>`<button data-act="sdose" data-supp="${d.s.id}" data-time="${d.time}" data-v="${st}" aria-pressed="${d.intake?.status===st}">${INTAKE[st]}</button>`).join('')}</div></div>`).join(''):'<p class="small muted">Aucun complément en cours.</p>'}
@@ -948,27 +1303,46 @@ function subFood(){
   <div class="chips">${ws.slice(-6).reverse().map(w=>`<button class="tag" style="border:none;cursor:pointer" data-act="editWeight" data-v="${w.id}">${fd(w.date)} · ${kgs(w.kg)} kg</button>`).join('')}</div>`:'<p class="small muted">Aucune pesée.</p>'}
   <p class="small muted">Facultatif : le poids aide à repérer un éventuel effet secondaire d’un traitement.</p>
  </section>
- <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">Jours précédents</h2>${days.length?days.map(([d,ms])=>`<div class="card" style="gap:8px"><span class="eyebrow">${cap(fd(d))}</span>${ms.map(mealLine).join('')}</div>`).join(''):'<div class="empty">Aucun repas noté ces derniers jours.</div>'}</section>`;
+ <section style="display:flex;flex-direction:column;gap:10px"><h2 class="section-title">Jours précédents</h2>${days.length?days.map(([d,ms])=>`<div class="card" style="gap:8px"><div class="between"><span class="eyebrow">${cap(fd(d))}</span>${dayFoodColor(d)?`<i class="fdot" style="background:${FOOD_COL[dayFoodColor(d)].c};width:10px;height:10px" title="${FOOD_COL[dayFoodColor(d)].d}"></i>`:''}</div>${ms.map(mealLine).join('')}<button class="entry" data-act="editAct" data-v="${d}" style="padding:8px 12px;border-style:dashed"><div class="body"><span class="small">${actOf(d)?'<b>Activité :</b> '+esc(actTxt(actOf(d))):'+ Activité physique'}</span></div></button></div>`).join(''):'<div class="empty">Aucun repas noté ces derniers jours.</div>'}</section>
+ <section class="card"><h2>Activité physique aujourd’hui ?</h2>
+  <div class="grid2"><button class="btn ${at&&at.yes?'':'soft'}" data-act="actYes" data-v="${t}" aria-pressed="${!!(at&&at.yes)}">Oui</button><button class="btn ${at&&!at.yes?'':'soft'}" data-act="actNo" data-v="${t}" aria-pressed="${!!(at&&!at.yes)}">Non</button></div>
+  ${at&&at.yes?`<button class="entry" data-act="editAct" data-v="${t}" style="padding:10px 12px"><div class="body"><span class="small">${esc(actTxt(at))}</span><span class="small muted">Touchez pour modifier</span></div></button>`:''}
+  <p class="small muted">Cardio, musculation, yoga & pilates ou activité douce, avec la durée. Pour un jour passé, touchez « Activité physique » sous le jour concerné.</p></section>`;
 }
 function foodChips(sel){const g=k=>S.foodCats.filter(c=>c.k===k).map(c=>`<label class="chip"><input type="checkbox" name="cats" value="${esc(c.n)}" ${sel.includes(c.n)?'checked':''}><span><i class="fdot" style="background:${fcol(c.k)}"></i>${esc(c.n)}</span></label>`).join('');
  return `<p class="small muted">À surveiller</p><div class="choice">${g('surv')}</div><p class="small muted">Plutôt anti-inflammatoires</p><div class="choice">${g('anti')}</div>`}
 function guessMeal(){const h=new Date().getHours();return h<11?'Petit-déjeuner':h<15?'Déjeuner':h<18?'Collation':'Dîner'}
 function mealForm(m,meal){
- const isNew=!m;m=m||{date:today(),meal:meal||guessMeal(),cats:[],text:'',reactions:[],reactionNote:''};
+ const isNew=!m;m=m||{date:today(),meal:meal||guessMeal(),cats:[],text:'',reactions:[],reactionNote:''};const pending={};
+ const cu=()=>{const c={...S.foodCustom};Object.entries(pending).forEach(([k,v])=>{if(v)c[k]=v;else delete c[k]});return c};
  openSheet(isNew?'Noter un repas':'Modifier le repas',`<form id="f">
  <div class="field"><label class="lbl" for="me_d">Date</label><input type="date" id="me_d" name="date" value="${m.date}"></div>
  <fieldset><legend>Repas</legend>${chips('meal',MEALS,m.meal,'radio')}</fieldset>
- <fieldset><legend>Ce que j’ai mangé <span class="hint">· cochez les catégories</span></legend>${foodChips(m.cats)}</fieldset>
- <div class="field"><label class="lbl" for="me_t">Détail <span class="hint">(facultatif)</span></label><textarea id="me_t" name="text" placeholder="Ex. pâtes au saumon, yaourt…">${esc(m.text)}</textarea></div>
+ <div class="field"><label class="lbl" for="me_t">Mon repas</label><textarea id="me_t" name="text" rows="3" placeholder="Ex. pâtes carbo, salade verte et une pomme">${esc(m.text)}</textarea>
+  <span class="small muted">Astuce : touchez le micro de votre clavier pour dicter votre repas.</span></div>
+ ${!m.text&&m.cats.length?`<p class="note">Repas noté avec l’ancienne version : ${esc(m.cats.join(', '))}. Décrivez-le pour le mettre à jour.</p>`:''}
+ <div id="mAn" aria-live="polite"></div>
  <div class="sub"><fieldset><legend>Réaction après ce repas <span class="hint">(facultatif)</span></legend>${chips('reactions',REACTIONS,m.reactions)}</fieldset>
  <input type="text" name="reactionNote" value="${esc(m.reactionNote)}" placeholder="Délai, intensité, précisions…" aria-label="Précisions sur la réaction"></div>
  <button class="btn block" type="submit">Enregistrer le repas</button>${isNew?'':`<button class="btn danger block" type="button" data-act="delMeal" data-v="${m.id}">Supprimer</button>`}</form>`,
- F=>{upsert('meals',{id:m.id||uid(),date:F.get('date')||today(),meal:F.get('meal')||'Collation',cats:F.getAll('cats'),text:F.get('text')||'',reactions:F.getAll('reactions'),reactionNote:F.get('reactionNote')||''});closeSheet();toast('Repas enregistré');render()});
+ F=>{const text=(F.get('text')||'').trim();
+  if(!text&&!m.cats.length){toast('Décrivez votre repas');return}
+  Object.entries(pending).forEach(([k,v])=>{if(v)S.foodCustom[k]=v;else delete S.foodCustom[k]});
+  const an=text?mealFromText(text,S.foodCustom,S.foodCats):{items:[],cats:m.cats,color:m.color??null};
+  upsert('meals',{id:m.id||uid(),date:F.get('date')||today(),meal:F.get('meal')||'Collation',text,...an,reactions:F.getAll('reactions'),reactionNote:F.get('reactionNote')||''});closeSheet();toast('Repas enregistré');render()},
+ pn=>{const ta=pn.querySelector('#me_t'),box=pn.querySelector('#mAn');
+  const draw=()=>{const text=ta.value.trim();if(!text){box.innerHTML='';return}const c=cu();const an=mealFromText(text,c,S.foodCats);
+   box.innerHTML=`<div class="sub" style="gap:8px"><div class="between" style="flex-wrap:wrap;gap:6px"><span class="lbl">Analyse du repas</span>${an.color?fpill(an.color):'<span class="small muted">Pas assez d’aliments classés</span>'}</div>
+   ${an.items.map(it=>{const v=c[it.key]||'';return `<div class="fitem"><div class="small"><b>${esc(it.w)}</b>${it.fuzzy?' <span class="muted">→ compris : '+esc(it.label)+'</span>':''}${it.unknown?' <span class="muted">· non reconnu</span>':'<br>'+it.parts.map(p=>`<span style="white-space:nowrap"><i class="fdot" style="background:${KIND_COL[p.kind]}"></i>${esc(p.cat)}</span>`).join(' ')}</div>
+    <select data-fk="${esc(it.key)}" aria-label="Classer ${esc(it.w)}"><option value="">${it.unknown?'Classer…':'Auto'}</option>${['anti','neutre','surv'].map(k=>`<option value="${k}" ${v===k?'selected':''}>${KIND_LBL[k]}</option>`).join('')}</select></div>`}).join('')}
+   <p class="small muted">Corrigez ou classez un aliment : l’application s’en souviendra pour vos prochains repas. Les aliments neutres ne comptent pas dans la couleur.</p></div>`};
+  let tmo;ta.addEventListener('input',()=>{clearTimeout(tmo);tmo=setTimeout(draw,250)});
+  box.addEventListener('change',e=>{const sl=e.target.closest('[data-fk]');if(!sl)return;pending[sl.dataset.fk]=sl.value;draw()});draw()});
 }
-function manageFood(){openSheet('Mes catégories d’aliments',`<form id="f"><div class="list">${S.foodCats.map((c,i)=>`<div class="between sub" style="padding:8px 8px 8px 14px"><span><i class="fdot" style="background:${fcol(c.k)}"></i>${esc(c.n)}</span><button type="button" class="iconbtn" data-act="rmFoodCat" data-v="${i}" aria-label="Retirer ${esc(c.n)}">${IC.x}</button></div>`).join('')}</div>
- <div class="field"><label class="lbl" for="fc_n">Ajouter une catégorie</label><input type="text" id="fc_n" name="n" placeholder="Ex. œufs, chocolat…"></div>${chips('k',[['surv','À surveiller'],['anti','Plutôt anti-inflammatoire']],'surv','radio')}
- <button class="btn block" type="submit">${IC.plus} Ajouter</button><p class="note">Retirer une catégorie ne supprime pas les repas déjà notés.</p></form>`,
- F=>{const n=(F.get('n')||'').trim();if(!n)return;if(!S.foodCats.some(c=>c.n===n))S.foodCats.push({n,k:F.get('k')||'surv'});save();manageFood();toast('Catégorie ajoutée')})}
+function manageFood(){const L=Object.entries(S.foodCustom||{}).sort((a,b)=>a[0].localeCompare(b[0],'fr'));
+ openSheet('Mes aliments',`<div style="display:flex;flex-direction:column;gap:12px"><p class="small">Les aliments que vous avez classés ou corrigés. L’application les reconnaît ensuite automatiquement dans vos repas.</p>
+ ${L.length?`<div class="list" id="fcList">${L.map(([k,v])=>`<div class="fitem"><span><i class="fdot" style="background:${KIND_COL[v]}"></i>${esc(k)}</span><div class="row" style="gap:6px;flex-wrap:nowrap"><select data-fck="${esc(k)}" aria-label="Classement de ${esc(k)}">${['anti','neutre','surv'].map(x=>`<option value="${x}" ${v===x?'selected':''}>${KIND_LBL[x]}</option>`).join('')}</select><button type="button" class="iconbtn" style="width:36px;height:36px" data-act="rmFoodCustom" data-v="${esc(k)}" aria-label="Retirer ${esc(k)}">${IC.x}</button></div></div>`).join('')}</div>`:'<div class="empty">Aucun aliment classé pour l’instant. Vous pouvez en classer depuis l’analyse d’un repas.</div>'}
+ <p class="note">Les repas déjà enregistrés gardent leur couleur. Le classement s’applique aux repas suivants et quand vous modifiez un repas.</p><button class="btn ghost block" data-act="memo">Voir la fiche mémo</button></div>`)}
 function memo(){const g=k=>S.foodCats.filter(c=>c.k===k).map(c=>`<li>${esc(c.n)}</li>`).join('');
  openSheet('Fiche mémo',`<div style="display:flex;flex-direction:column;gap:14px"><p class="small">Repères généraux souvent cités à propos de l’endométriose. Chaque personne réagit différemment : votre propre suivi reste le meilleur indicateur.</p>
  <div class="card" style="box-shadow:none"><h2><i class="fdot" style="background:var(--ok)"></i>Plutôt anti-inflammatoires</h2><ul class="small" style="margin:0;padding-left:18px">${g('anti')}</ul></div>
@@ -1004,15 +1378,17 @@ function comboTimeline(from,to,opts={}){
  out+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y+ph}" y2="${y+ph}"/>`;y+=ph+6;
  const fc={};S.meals.forEach(m=>{if(m.date<from||m.date>to)return;const o=fc[m.date]||(fc[m.date]={s:0,a:0,r:0});m.cats.forEach(c=>catKind(c)==='anti'?o.a++:o.s++);o.r+=m.reactions.length});
  [['À surveiller','s',C('var(--i2)','#D9829E')],['Anti-inflam.','a',C('var(--ok)','#2F7D5E')],['Réactions','r',C('var(--i3)','#8A3366')]].forEach(([t,k,col])=>{out+=label(t,y+8);for(let i=0;i<days;i++){const o=fc[addDays(from,i)];if(o&&o[k])out+=`<rect x="${(L+i*cw).toFixed(2)}" y="${y}" width="${(cw+.2).toFixed(2)}" height="10" fill="${col}" opacity="${Math.min(1,.25+o[k]*.15).toFixed(2)}"/>`}y+=14});
+ const am={};(S.activities||[]).forEach(a=>{if(a.yes&&a.date>=from&&a.date<=to)am[a.date]=Object.values(a.fams).reduce((x,v)=>x+v,0)});
+ out+=label('Activité',y+8);for(let i=0;i<days;i++){const v=am[addDays(from,i)];if(v)out+=`<rect x="${(L+i*cw).toFixed(2)}" y="${y}" width="${(cw+.2).toFixed(2)}" height="10" fill="${C('var(--ovu-strong)','#2F8C7C')}" opacity="${Math.min(1,.3+v/120*.7).toFixed(2)}"/>`}y+=14;
  const lane=(t,s,e,col)=>{const a=s<from?from:s,b=!e||e>to?to:e;if(b<from||a>to)return;out+=label(t,y+8);out+=`<rect x="${(L+diff(from,a)*cw).toFixed(2)}" y="${y+1}" width="${Math.max(2,(diff(a,b)+1)*cw).toFixed(2)}" height="8" rx="4" fill="${col}"/>`;y+=12};
- S.meds.forEach(m=>lane(m.name,m.start,m.end,C('var(--violet)','#6B4FA8')));
+ S.meds.filter(m=>!isAsNeeded(m)).forEach(m=>lane(m.name,m.start,m.end,C('var(--violet)','#6B4FA8')));
  S.supps.forEach(s=>lane(s.name,s.start,s.end,C('var(--lav)','#C9B8EA')));
  const ws=S.weights.filter(w=>w.date>=from&&w.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
  if(ws.length){y+=2;const wh=24;out+=label('Poids',y+wh/2+3);const ks=ws.map(w=>w.kg);let lo=Math.min(...ks),hi=Math.max(...ks);if(hi-lo<1){const m=(hi+lo)/2;lo=m-.5;hi=m+.5}
   const pts=ws.map(w=>`${(L+(diff(from,w.date)+.5)*cw).toFixed(1)},${(y+wh-wh*(w.kg-lo)/(hi-lo)).toFixed(1)}`);out+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${C('var(--fg)','#221B30')}" stroke-width="1.4"/>`;y+=wh+4}
  let per='';for(let i=0;i<days;i++){if(periodDay(addDays(from,i)))per+=`<rect x="${(L+i*cw).toFixed(2)}" y="0" width="${(cw+.2).toFixed(2)}" height="${y}" fill="${C('var(--rose)','#EBC3CD')}" opacity=".3"/>`}
  const H=y+14;
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frise combinée : douleurs, alimentation, traitements, compléments et poids">${per}${out}<text x="${L}" y="${H-3}">${fd(from)}</text><text x="${W-R}" y="${H-3}" text-anchor="end">${fd(to)}</text></svg>`;
+ return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frise combinée : douleurs, alimentation, activité physique, traitements, compléments et poids">${per}${out}<text x="${L}" y="${H-3}">${fd(from)}</text><text x="${W-R}" y="${H-3}" text-anchor="end">${fd(to)}</text></svg>`;
 }
 function cycleReport(){
  const ps=S.periods.slice().sort((a,b)=>a.start.localeCompare(b.start));const out=[];
@@ -1041,6 +1417,87 @@ function cycleCards(list,print){
  <div class="small" style="${print?'':'background:var(--rose-soft);padding:8px 10px;'}border-radius:8px">${c.next?`<b>Règles suivantes (${fd(c.next.start)})</b> : ${c.next.n?`intensité moyenne ${c.next.avg.toFixed(1).replace('.',',')} · max ${c.next.max} · ${c.next.days} jour(s) douloureux`:'aucune douleur notée'}`:'Règles suivantes : pas encore enregistrées'}</div></div>`).join('');
 }
 
+/* ---------- Activité physique ---------- */
+function actForm(date,forceYes){date=date||today();const ex=actOf(date);const a=ex&&!(forceYes&&!ex.yes)?ex:{date,yes:true,fams:{}};
+ openSheet('Activité physique',`<form id="f"><div class="field"><label class="lbl" for="ac_d">Date</label><input type="date" id="ac_d" name="date" value="${date}"></div>
+ <fieldset><legend>Activité physique ce jour-là ?</legend>${chips('yes',[['1','Oui'],['0','Non']],a.yes?'1':'0','radio')}</fieldset>
+ <div id="acBox" ${a.yes?'':'hidden'} style="display:flex;flex-direction:column;gap:10px"><p class="small muted">Cochez une ou plusieurs familles, puis la durée de chacune.</p>
+ ${ACT_FAMS.map(([k,l])=>`<div class="sub" style="padding:12px;gap:8px"><label class="check"><input type="checkbox" name="fam" value="${k}" ${a.fams[k]?'checked':''}> <span><b>${l}</b> <span class="small muted">· ${ACT_HINT[k]}</span></span></label><div class="durs" data-dur="${k}" ${a.fams[k]?'':'hidden'}>${chips('dur_'+k,ACT_DUR.map(([v,t])=>[String(v),t]),String(a.fams[k]||30),'radio')}</div></div>`).join('')}</div>
+ <button class="btn block" type="submit">Enregistrer</button>${ex?`<button class="btn danger block" type="button" data-act="delAct" data-v="${ex.date}">Effacer ce jour</button>`:''}</form>`,
+ F=>{const d=F.get('date')||today();const yes=F.get('yes')!=='0';const fams={};if(yes)F.getAll('fam').forEach(k=>{fams[k]=+(F.get('dur_'+k)||30)});
+  if(yes&&!Object.keys(fams).length){toast('Cochez au moins une famille, ou choisissez Non');return}
+  S.activities=S.activities.filter(x=>x.date!==d);S.activities.push({id:uid(),date:d,yes,fams});save();closeSheet();toast('Activité enregistrée');render()},
+ pn=>{const box=pn.querySelector('#acBox');pn.querySelectorAll('input[name=yes]').forEach(r=>r.addEventListener('change',()=>{box.hidden=pn.querySelector('input[name=yes]:checked').value==='0'}));
+  pn.querySelectorAll('input[name=fam]').forEach(c=>c.addEventListener('change',()=>{pn.querySelector(`[data-dur="${c.value}"]`).hidden=!c.checked}));
+  pn.querySelector('#ac_d').addEventListener('change',e=>{if(e.target.value&&e.target.value!==date)actForm(e.target.value)})})}
+
+/* ---------- Séances kiné et médecine douce ---------- */
+function sessForm(x,date){const isNew=!x;x=x||{date:date||today(),time:'',kind:'kine',type:'Kinésithérapie',name:'',city:'',motif:'',ressenti:'',paid:'',secu:'',mut:'',painId:''};
+ const lp=x.painId&&S.pains.find(p=>p.id===x.painId);
+ openSheet(isNew?'Nouvelle séance':'Séance',`<form id="f">
+ <fieldset><legend>Pratique</legend>${chips('kind',[['kine','Kiné'],['md','Médecine douce']],x.kind,'radio')}</fieldset>
+ <div class="field" id="sTypeF" ${x.kind==='md'?'':'hidden'}><label class="lbl" for="s_ty">Type</label><input type="text" id="s_ty" name="type" list="pl_mdt" value="${x.kind==='md'?esc(x.type):''}" placeholder="Ostéopathie, sophrologie… ou écrivez librement"></div>
+ <div class="grid2"><div class="field"><label class="lbl" for="s_n">Praticien</label><input type="text" id="s_n" name="name" list="pl_s" value="${esc(x.name)}"></div><div class="field"><label class="lbl" for="s_c">Ville</label><input type="text" id="s_c" name="city" value="${esc(x.city)}"></div></div>
+ <div class="grid2"><div class="field"><label class="lbl" for="s_d">Date</label><input type="date" id="s_d" name="date" value="${x.date}"></div><div class="field"><label class="lbl" for="s_t">Heure</label><input type="time" id="s_t" name="time" value="${x.time}"></div></div>
+ <div class="field"><label class="lbl" for="s_m">Motif</label><input type="text" id="s_m" name="motif" value="${esc(x.motif)}" placeholder="Ex. douleurs pelviennes, rééducation…"></div>
+ <div class="field"><label class="lbl" for="s_r">Ressenti après la séance</label><textarea id="s_r" name="ressenti">${esc(x.ressenti)}</textarea></div>
+ <fieldset><legend>Montants <span class="hint">(facultatif, en euros)</span></legend><div class="grid3">
+  <label class="field"><span class="small muted">Payé</span><input type="text" inputmode="decimal" name="paid" value="${esc(String(x.paid).replace('.',','))}" placeholder="0,00"></label>
+  <label class="field"><span class="small muted">Remb. Sécu</span><input type="text" inputmode="decimal" name="secu" value="${esc(String(x.secu).replace('.',','))}" placeholder="0,00"></label>
+  <label class="field"><span class="small muted">Remb. mutuelle</span><input type="text" inputmode="decimal" name="mut" value="${esc(String(x.mut).replace('.',','))}" placeholder="0,00"></label></div>
+  <span class="small" id="s_rest"></span></fieldset>
+ ${lp?`<p class="note">Séance créée depuis la douleur du ${fd(lp.date)}.</p>`:''}
+ <datalist id="pl_mdt">${MD_TYPES.map(t=>`<option value="${t}">`).join('')}</datalist><datalist id="pl_s"></datalist>
+ <button class="btn block" type="submit">Enregistrer la séance</button>${isNew?'':`<button class="btn danger block" type="button" data-act="delSess" data-v="${x.id}">Supprimer</button>`}</form>`,
+ F=>{const kind=F.get('kind')||'kine';const type=kind==='kine'?'Kinésithérapie':((F.get('type')||'').trim()||'Médecine douce');const name=(F.get('name')||'').trim(),city=(F.get('city')||'').trim();
+  const am=k=>{const v=(F.get(k)||'').trim();return v===''?'':String(num(v))};
+  const pracId=rememberPrac(kind,type,name,city);
+  upsert('sessions',{id:x.id||uid(),date:F.get('date')||today(),time:F.get('time')||'',kind,type,pracId,name,city,motif:F.get('motif')||'',ressenti:F.get('ressenti')||'',paid:am('paid'),secu:am('secu'),mut:am('mut'),painId:x.painId||''});
+  closeSheet();toast('Séance enregistrée');render()},
+ pn=>{const tf=pn.querySelector('#sTypeF'),dl=pn.querySelector('#pl_s');
+  const kd=()=>(pn.querySelector('input[name=kind]:checked')||{}).value||'kine';
+  const upd=()=>{const k=kd();tf.hidden=k!=='md';dl.innerHTML=[...new Set(S.pracs.filter(p=>p.kind===k).map(p=>p.name))].map(n=>`<option value="${esc(n)}">`).join('')};upd();
+  pn.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',upd));
+  pn.querySelector('#s_n').addEventListener('change',e=>{const pr=S.pracs.find(p=>p.kind===kd()&&p.name.toLowerCase()===e.target.value.trim().toLowerCase());if(!pr)return;const c=pn.querySelector('#s_c');if(!c.value)c.value=pr.city||'';const t=pn.querySelector('#s_ty');if(kd()==='md'&&!t.value)t.value=pr.type||''});
+  const rest=()=>{const g=n=>num(pn.querySelector(`[name=${n}]`).value);const p=g('paid');pn.querySelector('#s_rest').textContent=p?'Reste à charge : '+eur(p-g('secu')-g('mut')):''};rest();
+  ['paid','secu','mut'].forEach(n=>pn.querySelector(`[name=${n}]`).addEventListener('input',rest))})}
+function pracBook(){const L=S.pracs.slice().sort((a,b)=>(a.kind+a.name).localeCompare(b.kind+b.name,'fr'));
+ openSheet('Mes praticiens',`<div style="display:flex;flex-direction:column;gap:12px"><p class="small">Les kinés et praticiens déjà notés sont proposés automatiquement dans vos saisies.</p>
+ ${L.length?`<div class="list">${L.map(p=>`<button class="entry" data-act="editPrac" data-v="${p.id}" style="padding:10px 12px"><div class="body"><span class="t">${esc(p.name)}</span><span class="small muted">${esc(p.kind==='kine'?'Kinésithérapie':p.type)}${p.city?' · '+esc(p.city):''} · ${S.sessions.filter(x=>x.pracId===p.id).length} séance(s)</span></div></button>`).join('')}</div>`:'<div class="empty">Aucun praticien enregistré.</div>'}
+ <button class="btn block" data-act="editPrac" data-v="">${IC.plus} Ajouter un praticien</button></div>`)}
+function pracForm(p){const isNew=!p;p=p||{kind:'kine',type:'Kinésithérapie',name:'',city:''};
+ openSheet(isNew?'Nouveau praticien':'Praticien',`<form id="f"><fieldset><legend>Pratique</legend>${chips('kind',[['kine','Kiné'],['md','Médecine douce']],p.kind,'radio')}</fieldset>
+ <div class="field" id="prT" ${p.kind==='md'?'':'hidden'}><label class="lbl" for="pr_t">Type</label><input type="text" id="pr_t" name="type" list="pl_mdt2" value="${p.kind==='md'?esc(p.type):''}"><datalist id="pl_mdt2">${MD_TYPES.map(t=>`<option value="${t}">`).join('')}</datalist></div>
+ <div class="grid2"><div class="field"><label class="lbl" for="pr_nm">Nom</label><input type="text" id="pr_nm" name="name" value="${esc(p.name)}"></div><div class="field"><label class="lbl" for="pr_c">Ville</label><input type="text" id="pr_c" name="city" value="${esc(p.city)}"></div></div>
+ <button class="btn block" type="submit">Enregistrer</button>${isNew?'':`<button class="btn danger block" type="button" data-act="delPrac" data-v="${p.id}">Retirer du carnet</button>`}</form>`,
+ F=>{const name=(F.get('name')||'').trim();if(!name){toast('Indiquez un nom');return}const kind=F.get('kind')||'kine';const rec={id:p.id||uid(),kind,type:kind==='kine'?'Kinésithérapie':((F.get('type')||'').trim()||'Médecine douce'),name,city:(F.get('city')||'').trim()};
+  upsert('pracs',rec);S.sessions.forEach(x=>{if(x.pracId===rec.id){x.name=rec.name;x.city=rec.city;x.kind=rec.kind;x.type=rec.type}});save();pracBook();toast('Praticien enregistré')},
+ pn=>pn.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{pn.querySelector('#prT').hidden=r.value!=='md'||!r.checked})))}
+function sessFiltered(kind,from,to){return S.sessions.filter(x=>x.date<=today()&&(kind==='all'||sessPractice(x)===kind)&&(!from||x.date>=from)&&(!to||x.date<=to)).sort((a,b)=>b.date.localeCompare(a.date))}
+function sessTotals(L){const t={paid:0,secu:0,mut:0};L.forEach(x=>{t.paid+=num(x.paid);t.secu+=num(x.secu);t.mut+=num(x.mut)});t.rest=t.paid-t.secu-t.mut;return t}
+function sessCard(){const past=S.sessions.filter(x=>x.date<=today());if(!S.sessions.length)return '';
+ const kinds=[...new Set(past.map(sessPractice))].sort();const years=[...new Set(past.map(x=>x.date.slice(0,4)))].sort().reverse();
+ if(ui.sessKind!=='all'&&!kinds.includes(ui.sessKind))ui.sessKind='all';if(ui.sessYear!=='all'&&!years.includes(ui.sessYear))ui.sessYear='all';
+ const L=sessFiltered(ui.sessKind).filter(x=>ui.sessYear==='all'||x.date.startsWith(ui.sessYear));const T=sessTotals(L);
+ return `<section class="card"><h2>Séances kiné et médecine douce</h2>
+ <div class="grid2"><select data-sf="sessKind" aria-label="Pratique"><option value="all">Toutes les pratiques</option>${opt(kinds,ui.sessKind)}</select><select data-sf="sessYear" aria-label="Année"><option value="all">Toutes les années</option>${opt(years,ui.sessYear)}</select></div>
+ <div class="kpis"><div class="kpi"><b>${L.length}</b><span>séance${L.length>1?'s':''}</span></div><div class="kpi"><b style="font-size:20px">${eur(T.paid)}</b><span>payé</span></div><div class="kpi"><b style="font-size:20px">${eur(T.secu+T.mut)}</b><span>remboursé (Sécu + mutuelle)</span></div><div class="kpi"><b style="font-size:20px">${eur(T.rest)}</b><span>reste à charge</span></div></div>
+ ${L.length?`<div class="scroll-x"><table class="cmp"><thead><tr><th>Date</th><th>Pratique</th><th class="num">Payé</th><th class="num">Remb.</th></tr></thead><tbody>${L.slice(0,25).map(x=>`<tr data-act="editSess" data-v="${x.id}" style="cursor:pointer"><td>${fds(x.date)}</td><td class="wrap">${esc(sessPractice(x))}${x.name?'<br><span class="small muted">'+esc(x.name)+'</span>':''}</td><td class="num">${x.paid!==''?eur(num(x.paid)):'—'}</td><td class="num">${x.paid!==''||x.secu!==''||x.mut!==''?eur(num(x.secu)+num(x.mut)):'—'}</td></tr>`).join('')}</tbody></table></div>${L.length>25?'<p class="small muted">25 séances les plus récentes affichées. Le récapitulatif contient tout.</p>':''}`:'<p class="small muted">Aucune séance pour ce filtre.</p>'}
+ <button class="btn soft" data-act="mutForm">${IC.doc} Récap pour la mutuelle</button></section>`}
+function mutForm(){const kinds=[...new Set(S.sessions.map(sessPractice))].sort();const y=today().slice(0,4);
+ openSheet('Récap pour la mutuelle',`<form id="f"><div class="grid2"><div class="field"><label class="lbl" for="mu_f">Du</label><input type="date" id="mu_f" name="from" value="${y}-01-01"></div><div class="field"><label class="lbl" for="mu_t">Au</label><input type="date" id="mu_t" name="to" value="${today()}"></div></div>
+ <div class="field"><label class="lbl" for="mu_k">Pratique</label><select id="mu_k" name="kind"><option value="all">Toutes</option>${opt(kinds,'all')}</select></div>
+ <p class="note">Le récapitulatif reste sur votre appareil. Rien n’est envoyé automatiquement : c’est vous qui décidez de le transmettre.</p>
+ <button class="btn block" type="submit">${IC.doc} Voir le récapitulatif</button></form>`,
+ F=>{const from=F.get('from'),to=F.get('to');if(from>to){toast('La période est inversée');return}closeSheet();showMutuelle(from,to,F.get('kind')||'all')})}
+function showMutuelle(from,to,kind){const L=sessFiltered(kind,from,to).reverse();const T=sessTotals(L);const prenom=S.profile.prenom;
+ const head=`<div><div class="logo" style="font-size:22px;color:#221B30">ENDO<span class="apos" style="color:#D9829E">’</span><i style="color:#6B4FA8">MOI</i></div></div>`;
+ openReport(`<article class="paper">${head}<h1>Récapitulatif des séances</h1><p class="meta">${prenom?esc(prenom)+' · ':''}${kind==='all'?'Kiné et médecine douce':esc(kind)} · du ${fds(from)} au ${fds(to)} · établi le ${fds(today())}</p>
+ ${L.length?`<div class="scroll-x"><table><thead><tr><th>Date</th><th>Pratique</th><th>Praticien</th><th>Ville</th><th>Motif</th><th>Payé</th><th>Sécu</th><th>Mutuelle</th></tr></thead><tbody>${L.map(x=>`<tr><td>${fds(x.date)}</td><td>${esc(sessPractice(x))}</td><td>${esc(x.name)}</td><td>${esc(x.city)}</td><td>${esc(x.motif)}</td><td>${x.paid!==''?eur(num(x.paid)):''}</td><td>${x.secu!==''?eur(num(x.secu)):''}</td><td>${x.mut!==''?eur(num(x.mut)):''}</td></tr>`).join('')}
+ <tr><td colspan="5"><b>Total · ${L.length} séance${L.length>1?'s':''}</b></td><td><b>${eur(T.paid)}</b></td><td><b>${eur(T.secu)}</b></td><td><b>${eur(T.mut)}</b></td></tr></tbody></table></div>
+ <p><b>Reste à charge déclaré : ${eur(T.rest)}</b></p>`:'<p>Aucune séance sur cette période.</p>'}
+ <p class="disc">Document établi à partir des saisies de la patiente dans l’application ENDO’MOI. Il ne remplace pas les factures ni les feuilles de soins. Rien n’est envoyé automatiquement.</p></article>`)}
+
 const VIEWS={accueil:viewAccueil,suivi:viewSuivi,traitements:viewTraitements,evolution:viewEvolution,espace:viewEspace};
 
 /* ---------- Actions ---------- */
@@ -1052,7 +1509,7 @@ const A={
  day:d=>dayDetail(d.v),
  newPain:d=>{painForm(null);if(d.v){$('#p_date').value=d.v}},
  editPain:d=>painForm(S.pains.find(p=>p.id===d.v)),
- delPain:d=>confirmBox('Supprimer cette douleur ? Cette action est définitive.',()=>{del('pains',d.v);toast('Douleur supprimée')}),
+ delPain:d=>confirmBox('Supprimer cette douleur ? Cette action est définitive. Les séances liées sont conservées.',()=>{S.sessions.forEach(x=>{if(x.painId===d.v)x.painId=''});del('pains',d.v);toast('Douleur supprimée')}),
  newSym:()=>symForm(null), editSym:d=>symForm(S.symptoms.find(s=>s.id===d.v)),
  delSym:d=>confirmBox('Supprimer ce symptôme ?',()=>{del('symptoms',d.v);toast('Symptôme supprimé')}),
  manageSym:()=>manageSym(),
@@ -1094,14 +1551,26 @@ Object.assign(A,{
   if(ex&&ex.status===d.v)del('suppIntakes',ex.id);else if(ex){ex.status=d.v;save()}else{S.suppIntakes.push({id:uid(),suppId:d.supp,date:t,time:d.time,qty:'',status:d.v,comment:''});save()}
   toast('Complément : '+INTAKE[d.v].toLowerCase());render()},
  newWeight:()=>weightForm(null), editWeight:d=>weightForm(S.weights.find(w=>w.id===d.v)),
- delWeight:d=>confirmBox('Supprimer cette pesée ?',()=>del('weights',d.v))
+ delWeight:d=>confirmBox('Supprimer cette pesée ?',()=>del('weights',d.v)),
+ rmFoodCustom:d=>{delete S.foodCustom[d.v];save();manageFood()},
+ editAct:d=>actForm(d.v||today()), actYes:d=>actForm(d.v,true), actNo:d=>{S.activities=S.activities.filter(x=>x.date!==d.v);S.activities.push({id:uid(),date:d.v,yes:false,fams:{}});save();toast('Noté : pas d’activité');render()},
+ delAct:d=>{S.activities=S.activities.filter(x=>x.date!==d.v);save();closeSheet();toast('Activité effacée');render()},
+ newSess:d=>sessForm(null,d.v), editSess:d=>sessForm(S.sessions.find(x=>x.id===d.v)),
+ delSess:d=>confirmBox('Supprimer cette séance ?',()=>{del('sessions',d.v);toast('Séance supprimée')}),
+ pracBook:()=>pracBook(), editPrac:d=>pracForm(S.pracs.find(p=>p.id===d.v)),
+ delPrac:d=>confirmBox('Retirer ce praticien du carnet ? Les séances déjà notées sont conservées.',()=>{del('pracs',d.v);toast('Praticien retiré')}),
+ mutForm:()=>mutForm()
 });
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=A[el.dataset.act];if(f){e.preventDefault();f(el.dataset,el)}});
-document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(c){ui['cmp'+c.dataset.cmp]=c.value;render()}});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-cmp]');if(c){ui['cmp'+c.dataset.cmp]=c.value;render()}
+ const fk=e.target.closest('[data-fck]');if(fk){S.foodCustom[fk.dataset.fck]=fk.value;save();manageFood();return}
+ const f=e.target.closest('[data-sf]');if(f){ui[f.dataset.sf]=f.value;render()}
+ const es=e.target.closest('[data-est]');if(es){S.settings[es.dataset.est]=es.checked;save();toast(es.checked?'Estimations affichées':'Estimations masquées');render()}});
 document.addEventListener('submit',e=>{if(e.target.id==='profile'){e.preventDefault();S.profile.prenom=(new FormData(e.target).get('prenom')||'').trim();save();toast('Enregistré');render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#sheet').hidden)closeSheet();else if(!$('#report').hidden)A.closeReport()}});
 ensureFood(S);if(S.demo&&!S.meals.length&&!S.supps.length&&!S.weights.length)seedFood(S);save();
 S.pains.forEach(p=>{if(!p.meds){const m=p.medTaken&&medById(p.medId);p.meds=m?[{name:m.name,medId:m.id,dose:'',time:p.medTime||''}]:[]}});
+ensureV3(S);save();
 render();
 })();
 </script>
